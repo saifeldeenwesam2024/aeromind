@@ -1,0 +1,12 @@
+.DS_Store
+ml/.venv/
+__pycache__/
+node_modules/
+~$*
+
+# Private preparation files and unfinished drafts: kept on this computer only
+PROJECT_STATUS.md
+docs/02-competition-research.md
+docs/06-study-guide.md
+submission/AeroMind-submission.docx
+video/*.mp4

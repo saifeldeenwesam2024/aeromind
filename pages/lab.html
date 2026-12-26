@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر الذكاء | AeroMind</title>
+<meta name="description" content="شغّل نموذج توقع العمر المتبقي على محركات اختبار من ناسا، وغيّر القراءات، وشاهد سبب التوقع.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>كم بقي في عمر هذا المحرك؟</h1><p>اختر محركًا. يقرأ النموذج 14 حساسًا ويقدّر عدد دورات التشغيل المتبقية. الدورة تشبه رحلة واحدة.</p></div></section>
+<section class="section" style="padding-top:30px"><div class="wrap console">
+  <aside class="stack">
+    <div class="card stack"><h3>اختر محركًا</h3><div class="preset" id="presets"></div>
+      <label for="eng">أو أي محرك من المئة</label><select id="eng"></select></div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>غيّر القراءات</h3><button class="btn line sm" id="reset">استعد الأصل</button></div>
+      <p class="small muted">عدّل القيم ثم شغّل النموذج عليها. في الواقع تتغير الحساسات معًا، لذلك هذا سيناريو تجريبي.</p>
+      <div id="sensors"></div><button class="btn line sm" id="more">أظهر كل الحساسات</button><button class="btn" id="run" disabled>شغّل النموذج على القيم المعدّلة</button></div>
+  </aside>
+  <div class="stack">
+    <div class="card stack" aria-live="polite">
+      <div class="row" style="justify-content:space-between"><h3 id="title"></h3><span id="source"></span></div>
+      <div class="result"><div><div class="big num" id="rul"></div><div class="muted">دورة متبقية (توقع)</div></div>
+        <div class="stack"><div class="row"><span id="level"></span><span class="muted" id="range"></span></div><p id="say"></p></div></div>
+      <div><div class="meter"><i id="band"></i><u id="pin"></u></div><div class="mscale"><span style="position:absolute;left:0">0</span><span style="position:absolute;left:24%;transform:translateX(-50%)" dir="rtl">تنبيه حتى 30</span><span style="position:absolute;left:64%;transform:translateX(-50%)" dir="rtl">مراقبة حتى 80</span><span style="position:absolute;right:0">125</span></div></div>
+      <div class="row"><button class="btn line" id="reveal">اكشف العمر الحقيقي</button><a class="btn line" id="toTwin">افتح في التوأم الرقمي</a><button class="btn" id="order">أنشئ أمر فحص</button></div>
+      <div id="truth" class="note" hidden></div>
+      <p class="small muted" id="ms"></p>
+    </div>
+    <div class="card stack"><div class="row" style="justify-content:space-between"><h3>ارجع في عمر المحرك</h3><span class="legend" id="leg"></span></div>
+      <label for="cyc" class="muted">الدورة المعروضة: <b class="num" id="cycv"></b></label><input type="range" id="cyc" min="1"><div id="chart"></div></div>
+    <div class="card stack"><h3>لماذا هذا الرقم؟</h3><p id="why"></p><div class="bars" id="shap"></div><p class="small muted">الطريقة اسمها SHAP. توزع الفرق بين المتوسط وهذا التوقع على الحساسات. تشرح سلوك النموذج، ولا تثبت سبب العطل.</p></div>
+  </div>
+</div></section>
+
+<section class="section white" id="evidence"><div class="wrap stack">
+  <h2>هل نثق في هذا النموذج؟</h2>
+  <p class="lead">اختبرناه مرة واحدة على 100 محرك لم تدخل في التدريب.</p>
+  <div class="grid g4" id="stats" style="margin-block:26px"></div>
+  <div class="grid g2">
+    <div class="stack"><h3>تنبيه المحركات الحرجة (30 دورة أو أقل)</h3><div class="matrix" id="matrix"></div><p id="mtext"></p></div>
+    <div class="stack"><h3>مقارنة أربعة نماذج</h3><div class="scroll"><table id="cmp"></table></div>
+      <p class="small muted">اخترنا Gradient Boosting لأنه قريب جدًا من أفضل نتيجة في التدريب، وحجمه صغير فيعمل داخل المتصفح.</p></div>
+  </div>
+  <div class="grid g2" style="margin-top:30px">
+    <div class="card stack"><h3>كيف منعنا «الغش» في التدريب؟</h3><p>كل محرك إما للتدريب أو للاختبار، ولا يظهر في الاثنين. حين قسمنا الصفوف عشوائيًا بدت النتيجة أفضل: <b class="num" id="leak"></b> بدل <b class="num" id="noleak"></b> دورة خطأ (RMSE، Random Forest). هذا تحسن وهمي، لأن النموذج رأى أجزاء من المحرك نفسه.</p></div>
+    <div class="card stack"><h3>هل المتصفح يشغّل النموذج الحقيقي؟</h3><p>قارن حساب هذه الصفحة بنتائج Python المحفوظة على 300 صف.</p><button class="btn" id="parity">شغّل اختبار المطابقة</button><p id="pres" role="status"></p></div>
+  </div>
+  <div class="note warn stack" style="margin-top:30px"><h3>حدود النموذج</h3><ul class="clean">
+    <li>البيانات من محاكي C-MAPSS التابع لناسا، وليست من طائرات حقيقية.</li>
+    <li>تغطي نوع عطل واحدًا (تآكل الضاغط العالي) وظرف تشغيل واحدًا (مستوى سطح البحر).</li>
+    <li>أقصى توقع هو 125 دورة. «125» تعني أن المحرك لا يظهر عليه تآكل بعد.</li>
+    <li>لا يرى الشروخ ولا يحدد القطعة المعطلة، ولا يصلح للسماح بإقلاع طائرة.</li></ul></div>
+</div></section>
+</main>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../data/comparison.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/lab.js"></script>
+</body>
+</html>

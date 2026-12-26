@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تجربة VR | AeroMind</title>
+<meta name="description" content="محاكاة توضح ما قد يراه مهندس الصيانة في نظارة الواقع المختلط.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>ماذا لو ظهرت المعلومة فوق المحرك نفسه؟</h1><p>يداك مشغولتان بالفحص، والتوقع والخطوات أمام عينيك. هذه التجربة تجعلك ترى ذلك.</p></div></section>
+<section class="section" style="padding-top:30px"><div class="wrap stack">
+  <a id="shot" href="../vr/index.html"><img class="shot" src="../assets/img/vr-reasoning.jpg" alt="لقطة من التجربة: محرك طائرة في الحظيرة وحوله لوحات توقع العمر والقراءات"></a>
+  <div class="row"><a class="btn" id="launch" href="../vr/index.html">ادخل الحظيرة (دقيقتان)</a><label for="eng">المحرك المعروض</label><select id="eng" style="width:auto"></select></div>
+  <p class="small muted" id="fileNote" hidden>المتصفح يمنع تشغيل VR عند فتح الموقع كملف. شغّل start.command أو افتح الموقع من رابطه على الإنترنت.</p>
+</div></section>
+<section class="section white"><div class="wrap grid g2">
+  <div class="stack"><h2>ما الحقيقي وما التمثيلي؟</h2>
+    <div class="scroll"><table><tr><th>العنصر</th><th>حالته</th></tr>
+    <tr><td>العمر المتوقع ومداه وتفسيره</td><td><span class="tag real">يحسبه النموذج وقت التشغيل</span></td></tr>
+    <tr><td>منحنى قراءات المحرك</td><td><span class="tag real">بيانات ناسا (محاكاة)</span></td></tr>
+    <tr><td>شرخ الريشة 07 وخطوات الفحص</td><td><span class="tag watch">سيناريو تمثيلي</span></td></tr>
+    <tr><td>مطابقة التوأم مع المحرك</td><td><span class="tag watch">سيناريو تمثيلي</span></td></tr>
+    <tr><td>نظارة واقع مختلط حقيقية</td><td><span class="tag alert">غير متوفرة بعد</span></td></tr></table></div>
+    <p>النموذج يعرف أن المحرك يقترب من نهاية عمره. لكنه لا يرى الشرخ. الذي يجده هو المهندس أثناء الفحص.</p></div>
+  <div class="stack"><h2>الفرق بين VR وMR</h2>
+    <h3>الواقع الافتراضي (VR)</h3><p>يضعك داخل عالم مرسوم بالكامل. هذا ما بنيناه.</p>
+    <h3>الواقع المختلط (MR)</h3><p>يضيف معلومات رقمية فوق المكان الحقيقي أمامك. هذا هو الاستخدام المقترح مستقبلًا.</p>
+    <div class="note"><p>استخدمنا VR لنجرّب فكرة الـMR بأمان وبهاتف عادي، قبل شراء أي نظارة.</p></div></div>
+</div></section>
+<section class="section"><div class="wrap grid g2">
+  <div class="stack"><h2>مشاهد التجربة</h2><ol class="steps">
+    <li><b>الحظيرة.</b> تقف أمام محرك طائرة كما يقف المهندس.</li><li><b>تشغيل النظارة.</b> تظهر بيانات المحرك الذي اخترته.</li><li><b>التوأم الرقمي.</b> توضع النسخة الرقمية فوق المحرك.</li>
+    <li><b>الفحص.</b> سيناريو لاكتشاف علامة على ريشة المروحة.</li><li><b>تفسير التوقع.</b> لوحات تشرح الرقم وحدوده.</li><li><b>الفحص الموجّه.</b> خطوات تُنفَّذ وتُسجَّل دون ترك المكان.</li></ol></div>
+  <div class="stack"><h2>طريقة التشغيل</h2>
+    <h3>على الشاشة</h3><p>اختر «شاهد على الشاشة»، واسحب بالماوس للنظر حولك. زر المسافة للإيقاف، والسهمان للتنقل بين المشاهد.</p>
+    <h3>بالهاتف ونظارة Cardboard</h3><p>افتح رابط الموقع من الهاتف، واختر «ادخل بنظارة VR»، ووافق على إذن الحركة، ثم ضع الهاتف أفقيًا في النظارة. انظر إلى أسفل لتظهر القائمة.</p>
+    <p class="muted">إذا شعرت بدوار، أوقف التجربة واخلع النظارة.</p></div>
+</div></section>
+</main>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../js/app.js"></script>
+<script>
+(function () {
+  const s = UI.$("#eng"), id = +UI.param("engine") || UI.examples().alert;
+  s.innerHTML = AEROMIND_ENGINES.map((e) => `<option>${e.id}</option>`).join(""); s.value = id;
+  const set = () => ["#launch", "#shot"].forEach((q) => (UI.$(q).href = "../vr/index.html?engine=" + s.value)); s.onchange = set; set();
+  UI.$("#fileNote").hidden = location.protocol !== "file:";
+})();
+</script>
+</body>
+</html>

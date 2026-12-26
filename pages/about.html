@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عن المشروع | AeroMind</title>
+<meta name="description" content="من فكرة طالب مصري إلى نموذج ابتكار قابل للتجربة: الرحلة والأدوات والحدود والمراجع.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap"><h1>من فكرة طالب مصري إلى نموذج ابتكار قابل للتجربة</h1><p>مشروع الطالب سيف الدين وسام السيد.</p></div></section>
+<section class="section white"><div class="wrap grid g2">
+  <div class="stack"><h2>الرحلة</h2><ol class="steps">
+    <li><b>الفكرة.</b> بدأت ضمن مشروع AeroSTAR بالاشتراك مع مروان عاصم: ماذا لو ارتبطت قرارات الصيانة ببعضها؟ هذه النسخة تقديم فردي لسيف.</li>
+    <li><b>يوليو 2026: تجربة VR.</b> حظيرة ومحرك ونظارة افتراضية. جُرّبت على هاتف داخل نظارة، وتغيّر مكان النص أربع مرات حتى أصبح مقروءًا.</li>
+    <li><b>أغسطس 2026: أول منصة.</b> 14 صفحة، ونموذج تدرّب على بيانات أنشأناها نحن.</li>
+    <li><b>ديسمبر 2026: إعادة البناء.</b> عند مراجعة المشروع بمساعدة Claude Code تبيّن أن النموذج تعلّم المعادلة التي كتبناها، لا سلوك محرك. فبدأنا من جديد ببيانات ناسا، وحذفنا ما لا يخدم المشكلة.</li></ol></div>
+  <div class="stack"><h2>ماذا تعلمنا؟</h2>
+    <h3>الدقة العالية قد تخدع</h3><p>النموذج القديم أعطى دقة 97.6% على بيانات من صنعنا. النموذج الجديد أصعب وأصدق.</p>
+    <h3>طريقة الاختبار أهم من النموذج</h3><p>تقسيم الصفوف عشوائيًا يجعل النتيجة تبدو أفضل مما هي. لذلك فصلنا المحركات كلها.</p>
+    <h3>الأقل أوضح</h3><p>حذفنا بوابة الركاب والمخزون وإدارة الموظفين، وأبقينا أربعة أجزاء متصلة.</p></div>
+</div></section>
+<section class="section"><div class="wrap grid g2">
+  <div class="card stack"><h2>الأدوات والمساعدة</h2><div class="scroll"><table>
+    <tr><th>الأداة</th><th>استخدامها</th></tr>
+    <tr><td>Claude Code (ذكاء اصطناعي)</td><td>كتب أجزاء كبيرة من كود الموقع والتدريب وتجربة VR، وساعد في صياغة النصوص والعرض، بتوجيه من صاحب المشروع.</td></tr>
+    <tr><td>Python وscikit-learn وSHAP</td><td>تدريب النموذج واختباره وتفسيره.</td></tr><tr><td>HTML وCSS وJavaScript</td><td>الموقع، بلا أطر عمل ولا خادم.</td></tr>
+    <tr><td>Three.js</td><td>رسم تجربة VR.</td></tr><tr><td>IndexedDB</td><td>قاعدة بيانات أوامر الفحص داخل المتصفح.</td></tr><tr><td>NASA C-MAPSS</td><td>بيانات التدريب والاختبار.</td></tr></table></div></div>
+  <div class="card stack"><h2>ما لا يستطيع AeroMind فعله</h2><ul class="clean"><li>لم يُجرَّب على طائرة أو بيانات شركة طيران.</li><li>ليس نظام سلامة معتمدًا، ولا يمنع الحوادث.</li><li>لا يحدد القطعة المعطلة، ولا يكتشف الشروخ.</li><li>يفوّت التنبيه في بعض الحالات الحرجة. <a href="lab.html#evidence">شاهد الأرقام</a></li><li>لا توجد شراكات مع شركات طيران أو مصنعين.</li><li>بيانات مكتب الصيانة تبقى في متصفحك ولا تُشارك بين الأجهزة.</li></ul>
+    <h3>الخطوة التالية</h3><ul class="clean"><li>تقليل الحالات الفائتة باستخدام اتجاه التغير عبر الزمن.</li><li>إضافة ظروف تشغيل وأعطال أخرى (FD002 إلى FD004).</li><li>عرض النموذج على مهندسي صيانة وتسجيل رأيهم.</li></ul></div>
+</div></section>
+<section class="section white"><div class="wrap stack"><h2>المراجع</h2><ul class="clean">
+  <li><a href="https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data">NASA Open Data: CMAPSS Jet Engine Simulated Data</a>، مصدر البيانات الرسمي.</li>
+  <li><bdi dir="ltr">A. Saxena, K. Goebel, D. Simon, N. Eklund, "Damage Propagation Modeling for Aircraft Engine Run-to-Failure Simulation", PHM08, 2008.</bdi></li>
+  <li><bdi dir="ltr">S. Lundberg et al., "From local explanations to global understanding with explainable AI for trees", Nature Machine Intelligence, 2020.</bdi></li>
+  <li><a href="https://aircraft.airbus.com/en/services/enhance/skywise">Airbus Skywise</a>، للمقارنة بالحلول الموجودة.</li>
+  <li>خطوط IBM Plex Sans Arabic وAlexandria برخصة SIL OFL، ومكتبة Three.js برخصة MIT.</li></ul></div></section>
+</main>
+<script src="../js/app.js"></script>
+
+</body>
+</html>
