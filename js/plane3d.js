@@ -127,8 +127,8 @@
     const wide = () => Math.max(1, 1.75 / cam.aspect);
     function view(n) { mode = VIEW[n] ? n : "all"; const v = VIEW[mode]; g.yaw = v.y; g.pitch = v.p; g.d = v.d; g.t.set(...v.t); spin = !still && mode === "all"; card.hidden = true; sel = null; dirty = 90; opts.onView?.(mode); if (mode[0] === "e") pickMod(worstMod(+mode[1])); }
     const worstMod = (i) => (data ? MODS.map(([m]) => [m, modWear(m, data[i].x)]).sort((a, b) => b[1] - a[1])[0][0] : "hpc");
-    function pickMod(m) { if (mode[0] !== "e" || !data) return; sel = m; const x = data[+mode[1]].x, s = F.filter((f) => SENSORS[f][3] === m); card.hidden = false; card.innerHTML = `<b>${O.MODULE[m]}</b><span>قراءاته قطعت <b class="num">${Math.round(modWear(m, x) * 100)}%</b> من الطريق بين محرك سليم ومحرك قرب نهاية عمره.</span><span class="muted">${s.map((f) => SENSORS[f][0]).join("، ")}</span>`; dirty = 30; }
-    function info(k) { card.hidden = false; card.innerHTML = `<b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span>`; }
+    function pickMod(m) { if (mode[0] !== "e" || !data) return; sel = m; const x = data[+mode[1]].x, s = F.filter((f) => SENSORS[f][3] === m); card.hidden = false; card.innerHTML = `<b>${O.MODULE[m]}</b><span>${((w) => w > 0.66 ? "قراءاته تشبه محركًا قرب نهاية عمره. ابدأ الفحص منه." : w > 0.33 ? "قراءاته بدأت تبتعد عن المحرك السليم." : "قراءاته تشبه محركًا سليمًا.")(modWear(m, x))}</span><span class="muted">${s.map((f) => SENSORS[f][0]).join("، ")}</span>`; dirty = 30; }
+    function info(k) { opts.onPart?.(k); card.hidden = false; card.innerHTML = `<b>${PARTS[k][0]}</b><span>${PARTS[k][1]}</span>`; }
 
     /* pointer: drag to turn, tap to pick, pinch or ctrl+wheel to zoom */
     const pts = new Map(); let moved = 0, pinch = 0; const ray = new T.Raycaster(), v2 = new T.Vector2();
@@ -148,7 +148,7 @@
     const tmp = new T.Vector3(), lo = new T.Color(0x2d7fd0), mid = new T.Color(0xd9b86a), hi = new T.Color(0xd9483b);
     const heat = (t, o) => (t < 0.5 ? o.lerpColors(lo, mid, t * 2) : o.lerpColors(mid, hi, t * 2 - 1));
     function set(d) { data = d; d.forEach((q, i) => { const e = engines[i]; e.level = q.level; e.rpm = q.x[F.indexOf("s8")]; e.ring.material.color.setHex(COLOR[q.level]); e.glow.material.color.setHex(COLOR[q.level]); for (const [m] of MODS) { heat(modWear(m, q.x), e.mats[m].color); e.mats[m].emissive.copy(e.mats[m].color); }
-      tagE[i].className = `p3e ${q.level}`; tagE[i].innerHTML = `المحرك ${q.id}<b class="num">${Math.round(q.rul)}</b><span>${cycWord(q.rul)}، ${LEVEL[q.level]}</span>`; });
+      tagE[i].className = `p3e ${q.level}`; tagE[i].innerHTML = `المحرك ${q.id}<b>${LEVEL[q.level]}</b>`; });
       MODS.forEach(([m], k) => (tagM[k].textContent = O.MODULE[m])); canvas.setAttribute("aria-label", `طائرة ثلاثية الأبعاد. ${d.map((q) => `المحرك ${q.id}: ${Math.round(q.rul)} ${cycWord(q.rul)}، ${LEVEL[q.level]}`).join(". ")}`); if (sel) pickMod(sel); dirty = Math.max(dirty, 3); }
     const place = (b, p, on) => { tmp.copy(p).project(cam); on = on && tmp.z < 1; b.style.visibility = on ? "visible" : "hidden"; if (on) { const w = el.clientWidth, h = el.clientHeight, bw = b.offsetWidth / 2 + 6; b.style.transform = `translate(${Math.min(w - bw, Math.max(bw, ((tmp.x + 1) / 2) * w))}px,${Math.min(h - 24, Math.max(24, ((1 - tmp.y) / 2) * h))}px) translate(-50%,-50%)`; } };
     function size() { const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); dirty = 5; }

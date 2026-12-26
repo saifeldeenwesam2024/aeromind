@@ -13,7 +13,7 @@
 <section class="phead"><div class="wrap row"><div><h1>كيف تعمل التقنية</h1><p>تابع محركًا واحدًا من قراءة الحساس حتى قرار المهندس. كل رقم هنا محسوب الآن.</p></div>
   <div class="row"><label for="eng">المحرك</label><select id="eng" style="width:auto"></select></div></div></section>
 <section class="section white"><div class="wrap">
-  <div class="stage"><div><h2>1. الحساسات</h2><code>14 sensors</code></div><div class="stack"><p>بعد كل رحلة تصل 14 قراءة من داخل المحرك. هذه آخر قراءات المحرك المختار.</p><div class="cells" id="cells"></div></div></div>
+  <div class="stage"><div><h2>1. الحساسات</h2><code>14 sensors</code></div><div class="stack"><p>بعد كل رحلة تصل 14 قراءة من داخل المحرك. </p><details class="more"><summary>شاهد آخر قراءات المحرك المختار</summary><div class="cells" id="cells"></div></details></div></div>
   <div class="stage"><div><h2>2. التنظيف</h2><code>rolling mean, 5 cycles</code></div><div class="stack"><p>القراءة الخام تتذبذب من رحلة إلى أخرى. نأخذ متوسط آخر 5 دورات فيظهر الاتجاه. المثال: حرارة خرج التوربين في المحرك 20.</p><div class="legend"><span style="--c:#a9bbd0">القراءة الخام</span><span style="--c:#1668c7">بعد المتوسط</span></div><div id="raw"></div></div></div>
   <div class="stage"><div><h2>3. النموذج</h2><code>Gradient Boosting</code></div><div class="stack"><p id="treetext"></p><div class="treebox" id="tree"></div><p>كل شجرة تصحح جزءًا من خطأ ما قبلها. الرسم يبين كيف يقترب المجموع من التوقع النهائي.</p><label for="k">عدد الأشجار المستخدمة: <b class="num" id="kv"></b></label><input type="range" id="k" min="0"><div id="sum"></div></div></div>
   <div class="stage"><div><h2>4. التفسير</h2><code>TreeSHAP</code></div><div class="stack"><p id="shaptext"></p><div class="bars" id="shap"></div></div></div>

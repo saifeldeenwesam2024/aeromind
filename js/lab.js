@@ -46,7 +46,7 @@
     $("#say").textContent = LEVEL_TEXT[p.level];
     $("#band").style.left = pc(p.low); $("#band").style.width = pc(p.high - p.low); $("#pin").style.left = pc(p.rul);
     $("#ms").innerHTML = `حُسب التوقع والتفسير الآن في متصفحك خلال ${fmt(dt, 1)} ملّي ثانية. المدى المرجح مصمم ليشمل القيمة الحقيقية في 80% من الحالات، وشملها في ${fmt(AEROMIND_METRICS.test.interval_coverage * 100)}% من محركات الاختبار.`;
-    $("#toTwin").href = `twin.html?engine=${eng.id}&cycle=${cyc}`;
+    $("#toTwin").href = `fleet.html?plane=${OPS.planeOf(eng.id).id}&in=${eng.id}`;
     truth(); chart(); why(phi, p); insight(p);
   }
   const I = INSIGHT, SR = AEROMIND_SIMILAR.report;

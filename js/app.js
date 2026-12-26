@@ -4,22 +4,23 @@
   const inPages = /\/pages\//.test(location.pathname);
   const root = inPages ? "../" : "";
   const NAV = [
-    ["index.html", "لوحة العمليات", "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z", "التشغيل"],
-    ["pages/fleet.html", "تحليل الطائرات", "M12 2c1 0 1.600 1.500 1.600 3v4.500L22 14v2l-8.400-2.500V19l2.400 1.700V22L12 21l-4 1v-1.300L10.400 19v-5.500L2 16v-2l8.400-4.500V5c0-1.500.6-3 1.600-3z"],
+    ["pages/dashboard.html", "لوحة المنصة", "M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z", "التشغيل"],
+    ["pages/risk.html", "توقع الخطر", "M12 2l9 4v6c0 5-3.800 8.700-9 10-5.200-1.300-9-5-9-10V6zM11 7v6h2V7zM11 15v2h2v-2z"],
+    ["pages/fleet.html", "إدارة الطائرات", "M12 2c1 0 1.600 1.500 1.600 3v4.500L22 14v2l-8.400-2.500V19l2.400 1.700V22L12 21l-4 1v-1.300L10.400 19v-5.500L2 16v-2l8.400-4.500V5c0-1.500.6-3 1.600-3z"],
     ["pages/desk.html", "المهندسون والمهام", "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM1 21c0-4 3.500-7 8-7s8 3 8 7zM17 3.500a3.500 3.500 0 0 1 0 7zM18.500 14c2.600.8 4.500 3.400 4.500 7h-3.500c0-2.700-.4-5-1-7z"],
-    ["pages/twin.html", "التوأم الرقمي", "M12 2l9 5v10l-9 5-9-5V7zM12 4.300L6 7.600l6 3.300 6-3.300zM5 9.300v6.500l6 3.300v-6.500z"],
     ["pages/vr.html", "تجربة VR", "M2 7h20v11h-6l-2.500-3h-3L8 18H2zM7.500 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM16.500 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"],
     ["pages/academy.html", "مكتبة التدريب", "M12 3L1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 2 3.500 4 7 4s7-2 7-4v-3.800l-7 3.800z", "التعلّم والتقنية"],
     ["pages/tech.html", "كيف تعمل التقنية", "M4 4h6v6H4zM14 14h6v6h-6zM6 11h2v5h5v2H6zM11 6h7v7h-2V8h-5z"],
     ["pages/lab.html", "مختبر الذكاء", "M9 2h6v2h-1v5l6 11c.5 1-.2 2-1.300 2H5.300C4.200 22 3.500 21 4 20l6-11V4H9z"],
-    ["pages/airline.html", "التطبيق والأثر", "M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z", "المشروع"],
+    ["pages/airline.html", "البيئة والأثر", "M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z", "المشروع"],
     ["pages/about.html", "عن المشروع", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM11 7h2v2h-2zM11 11h2v6h-2z"],
   ];
-  const file = location.pathname.split("/").pop() || "index.html";
+  const file = location.pathname.split("/").pop() || "index.html", land = document.body.classList.contains("land");
   const nav = NAV.map(([h, t, d, group]) => `${group ? `<span class="ngroup">${group}</span>` : ""}<a href="${root}${h}"${h.endsWith(file) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>${t}</a>`).join("");
+  const links = land ? [["#problem", "المشكلة"], ["pages/risk.html", "توقع الخطر"], ["pages/academy.html", "مكتبة التدريب"], ["pages/about.html", "عن المشروع"], ["pages/dashboard.html", "ادخل المنصة"]].map(([h, t], i) => `<a href="${h}"${i === 4 ? ' class="go"' : ""}>${t}</a>`).join("") : `${nav}<p class="nstat"><i></i>النموذج يعمل داخل متصفحك. البيانات محاكاة من ناسا.</p>`;
   document.body.insertAdjacentHTML("afterbegin", `<a class="skip" href="#main">إلى المحتوى</a>
     <header class="top"><div class="wrap"><a class="brand" href="${root}index.html"><img src="${root}assets/img/logo.svg" alt="">AeroMind</a>
-    <button class="burger" aria-expanded="false">القائمة</button><nav class="nav" aria-label="أقسام الموقع">${nav}<p class="nstat"><i></i>النموذج يعمل داخل متصفحك. البيانات محاكاة من ناسا.</p></nav></div></header>`);
+    <button class="burger" aria-expanded="false">القائمة</button><nav class="nav" aria-label="أقسام الموقع">${links}</nav></div></header>`);
   const burger = document.querySelector(".burger"), menu = document.querySelector(".nav");
   burger.onclick = () => burger.setAttribute("aria-expanded", menu.classList.toggle("open"));
   document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap stack"><p>AeroMind نموذج أولي تعليمي لدعم قرار الصيانة. بياناته من محاكاة NASA C-MAPSS، ولم يُختبر على طائرات أو شركات طيران، ولا يحل محل الإجراءات المعتمدة.</p>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توقع الخطر | AeroMind</title>
+<meta name="description" content="توقع خطر عطل المحرك قبل حدوثه، ومعرفة السبب، والمقارنة بين الفحص الآن والانتظار.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap row"><div><h1>توقع الخطر قبل حدوثه</h1><p>ما احتمال أن يصل محرك إلى العطل خلال الرحلات القادمة؟</p></div>
+  <div class="tabs" id="span" role="group" aria-label="كم رحلة قادمة"><button data-h="10">10 رحلات</button><button data-h="30">30 رحلة</button><button data-h="60">60 رحلة</button></div></div></section>
+<section class="section"><div class="wrap ops">
+  <div class="bay"><h2>خريطة الخطر</h2><p class="muted">كل طائرة مكانها حسب المحرك الأخطر فيها. غيّر عدد الرحلات من الأعلى وشاهدها تتحرك.</p><div class="zones" id="zones"></div></div>
+  <div class="card stack" id="case" aria-live="polite"></div>
+</div></section>
+<section class="section white"><div class="wrap story"><div class="stack"><h2>لماذا هذا الخطر؟</h2><p id="why"></p><div id="bars"></div><p class="small muted">يشرح ما أثّر في توقع النموذج. لا يثبت أي قطعة هي سبب العطل.</p></div>
+  <div class="stack"><h2>ماذا لو انتظرنا؟</h2><p id="waits"></p><div id="curve"></div></div></div></section>
+<section class="section"><div class="wrap stack"><h2>قارن واختر</h2><div class="opts" id="opts"></div>
+  <p class="small muted">الاقتراح هو أطول انتظار يبقى فيه الخطر أقل من 5%. هذا حد مثال، وكل شركة تضع حدها. القرار النهائي للمهندس المعتمد.</p>
+  <details class="more"><summary>هل نثق في هذا التوقع؟</summary><div class="stack"><p id="trust"></p><p>يتوقع النموذج التآكل التدريجي داخل المحرك فقط. لا يتوقع الاصطدام بالطيور أو الشروخ المفاجئة أو الأخطاء البشرية، لذلك لا نسميه توقعًا لكل الحوادث.</p><p><a href="lab.html#evidence">كل نتائج الاختبار</a></p></div></details></div></section>
+</main>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/ops.js"></script>
+<script src="../data/risk.js"></script>
+<script src="../js/risk-core.js"></script>
+<script src="../js/risk.js"></script>
+</body>
+</html>

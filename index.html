@@ -3,64 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AeroMind | مساعد ذكي للصيانة التنبؤية للطائرات</title>
-<meta name="description" content="منصة تجريبية تتوقع العمر المتبقي لمحركات الطائرات، وتوضح السبب، وتوزع مهام الفحص، وتدرّب المهندسين الجدد.">
+<title>AeroMind | توقع خطر العطل قبل حدوثه</title>
+<meta name="description" content="AeroMind يقرأ حساسات محرك الطائرة، ويتوقع خطر العطل قبل حدوثه، ويساعد المهندس على اختيار أفضل قرار.">
 <link rel="icon" href="assets/img/logo.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="land">
 <main id="main">
-<section class="phead"><div class="wrap row">
-  <div><h1>لوحة العمليات</h1><p>AeroMind يقرأ حساسات محركات الطائرات، ويتوقع متى تحتاج إلى فحص، ويوضح السبب للمهندس.</p></div>
-  <button class="btn" id="tour">أول مرة هنا؟ خذ جولة</button>
+<section class="lhero"><div class="lstage" id="stage"></div><div class="wrap"><div class="lcopy">
+  <h1>العطل يبدأ صغيرًا داخل المحرك، ولا يراه أحد</h1>
+  <p>AeroMind يقرأ حساسات المحرك، ويتوقع خطر العطل قبل حدوثه، ويساعد المهندس على اختيار أفضل قرار.</p>
+  <div class="row"><a class="btn" href="pages/dashboard.html">ادخل المنصة</a><a class="btn line" href="#problem">شاهد المشكلة</a></div></div></div></section>
+
+<section class="section white" id="problem"><div class="wrap story">
+  <div class="stack"><h2>المشكلة: الخطر يكبر بصمت</h2>
+    <p class="lead">أجزاء المحرك تتآكل ببطء. القراءات تتغير قليلًا في كل رحلة، ويصعب على العين أن تلاحظها. وعندما يظهر العطل فجأة، يكون وقت الاختيار قد انتهى.</p>
+    <div class="sstate" id="state" aria-live="polite"></div></div>
+  <div class="stack"><div class="chart" id="life"></div>
+    <div class="row time"><button class="btn sm" id="play">شغّل عمر المحرك</button><input type="range" id="at" min="0" value="0" aria-label="تحرك في عمر المحرك"></div>
+    <p class="small muted">محرك كامل من بيانات محاكاة ناسا، لم يره النموذج أثناء التدريب. اخترناه لأن وقت التنبيه فيه متوسط، وليس الأفضل.</p></div>
 </div></section>
 
-<section class="section"><div class="wrap ops">
-  <div class="bay" id="apron-box">
-    <div class="row" style="justify-content:space-between"><h2>الأسطول الآن</h2><span class="small muted" id="speed"></span></div>
-    <p class="muted">لف الطائرة بإصبعك أو بالماوس، واضغط على أي جزء منها. لون المحرك هو حالته كما يتوقعها النموذج. اختر طائرة أخرى من الأسفل.</p>
-    <div class="filters" id="filters" style="margin-top:14px"></div>
-    <div class="stage3d" id="stage"></div>
-    <div id="bar"></div>
-    <div class="apron" id="apron"></div>
-    <p class="small muted" style="margin-top:14px">المحركات والتوقعات من بيانات محاكاة ناسا والنموذج الحقيقي. توزيعها على طائرات مثال للشرح.</p>
-  </div>
-  <div class="card inspect" id="inspect" aria-live="polite"></div>
-</div></section>
+<section class="section"><div class="wrap stack"><h2>من يتأثر بالعطل المفاجئ؟</h2>
+  <div class="who"><div><h3>المهندس</h3><p>يعمل تحت ضغط الوقت، ويبحث عن السبب بعد توقف الطائرة.</p></div>
+    <div><h3>المسافر</h3><p>تتأخر رحلته أو تُلغى، ولا يعرف السبب.</p></div>
+    <div><h3>البيئة</h3><p>محرك متآكل يحرق وقودًا أكثر، وقطع تُستبدل قبل نهاية عمرها.</p></div></div></div></section>
 
-<section class="section"><div class="wrap stack" id="ins-box" style="margin-top:-18px">
-  <h2>ماذا وجد التحليل؟</h2><div class="grid g4 ins" id="ins"></div>
-  <p class="small muted">كل جملة هنا تُحسب الآن من توقعات النموذج. اضغط على أي بطاقة لترى الدليل.</p>
-</div></section>
+<section class="section white"><div class="wrap stack"><h2>كيف يساعد AeroMind المهندس؟</h2>
+  <div class="help">
+    <a href="pages/risk.html"><img src="assets/img/ui-risk.jpg" alt="صفحة توقع الخطر في المنصة" width="1200" height="750" loading="lazy"><h3>يتوقع الخطر قبل حدوثه</h3><p>يرتب الطائرات من الأخطر إلى الأكثر أمانًا، ويوضح ماذا يحدث لو انتظرنا.</p></a>
+    <a href="pages/fleet.html"><img src="assets/img/ui-fleet.jpg" alt="تحليل طائرة من الداخل والخارج" width="1200" height="750" loading="lazy"><h3>يحلل كل طائرة من الداخل والخارج</h3><p>الذكاء الاصطناعي يقرأ المحرك من الداخل، والمهندس يسجل ما يراه من الخارج.</p></a>
+    <a href="pages/desk.html"><img src="assets/img/ui-desk.jpg" alt="لوحة مهام المهندسين" width="1200" height="750" loading="lazy"><h3>يحوّل التوقع إلى عمل</h3><p>تصل المهمة إلى المهندس المناسب ومعها السبب وخطوات الفحص.</p></a>
+  </div></div></section>
 
-<section class="section white"><div class="wrap ops">
-  <div class="stack" id="crew-box"><div class="row" style="justify-content:space-between"><h2>من يعمل على ماذا؟</h2><a href="pages/desk.html">افتح لوحة المهام</a></div>
-    <div class="crew" id="crew"></div>
-    <p class="small muted">فريق تجريبي بلا أسماء. يختار النظام التخصص حسب الجزء الذي خفّض التوقع أكثر، ويستطيع المدير تغييره.</p></div>
-  <div class="stack" id="next-box"><h2>الأولى بالفحص</h2><div class="scroll"><table id="next"></table></div></div>
-</div></section>
+<section class="section"><div class="wrap story"><div class="stack"><h2>صيانة في وقتها تحافظ على البيئة</h2><p class="lead">إذا عرفنا حالة المحرك، لا نستبدله مبكرًا ولا نتركه يتآكل.</p><p><a href="pages/airline.html#env">كيف حسبنا هذه النسب؟</a></p></div><div id="green"></div></div></section>
 
-<section class="section"><div class="wrap stack" id="flow-box">
-  <h2>ماذا يحدث من القراءة إلى القرار؟</h2>
-  <div class="flow card" id="flow" style="padding:26px 10px 10px;margin-top:18px"></div>
-  <p><a href="pages/tech.html">تابع محركًا واحدًا داخل كل خطوة بالأرقام</a></p>
-</div></section>
-
-<section class="section white"><div class="wrap ops">
-  <div class="stack" id="learn-box"><h2>مهندس جديد؟ ابدأ من هنا</h2><p>شاهد الفحص بعين المهندس في ستة فيديوهات تفاعلية، ثم تعلّم من 12 درسًا وحالات عملية على محركات من بيانات ناسا.</p><div class="peek"><a href="pages/academy.html?clip=safe"><img src="assets/video/safe.jpg" alt="قبل أن تلمس المحرك" width="1280" height="720" loading="lazy"><span>قبل أن تلمس المحرك</span></a><a href="pages/academy.html?clip=fan"><img src="assets/video/fan.jpg" alt="فحص ريش المروحة" width="1280" height="720" loading="lazy"><span>فحص ريش المروحة</span></a><a href="pages/academy.html?clip=scope"><img src="assets/video/scope.jpg" alt="المنظار داخل الضاغط" width="1280" height="720" loading="lazy"><span>المنظار داخل الضاغط</span></a></div><p class="small muted">محاكاة ثلاثية الأبعاد، وليست تصويرًا حقيقيًا.</p>
-    <div id="learn"></div><a class="btn" href="pages/academy.html">افتح مكتبة التدريب</a></div>
-  <div class="stack"><h2>هل النموذج دقيق؟</h2><p id="proof"></p><p><a href="pages/lab.html#evidence">كل نتائج الاختبار</a></p></div>
-</div></section>
+<section class="section dark"><div class="wrap lend"><div class="stack"><h2>القرار يبقى للمهندس</h2><p>AeroMind نموذج أولي تعلّم من محاكاة ناسا، ولم يُجرَّب على طائرات حقيقية. يتوقع التآكل التدريجي في المحرك، ولا يتوقع كل أنواع الحوادث.</p></div><a class="btn" href="pages/dashboard.html">ادخل المنصة</a></div></section>
 </main>
 <script src="data/model.js"></script>
 <script src="data/engines.js"></script>
 <script src="js/engine.js"></script>
-<script src="data/metrics.js"></script>
 <script src="js/app.js"></script>
-<script src="data/similar.js"></script>
 <script src="js/ops.js"></script>
-<script src="js/insights.js"></script>
+<script src="data/risk.js"></script>
+<script src="js/risk-core.js"></script>
+<script src="js/green.js"></script>
 <script src="js/plane3d.js"></script>
-<script src="js/home.js"></script>
+<script src="js/landing.js"></script>
 </body>
 </html>

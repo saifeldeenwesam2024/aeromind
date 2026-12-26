@@ -290,7 +290,7 @@ export class SceneManager {
     /* ------------------------------------------------ upper row (6 + 1) */
 
     place('digitaltwin', {
-      title: 'التوأم الرقمي', badge: 'تمثيلي', status: 'ok', kind: 'metrics',
+      title: 'داخل المحرك', badge: 'تمثيلي', status: 'ok', kind: 'metrics',
       rows: [
         { label: 'مطابقة الشكل', value: 0, target: 100, unit: '%', bar: 0, barTarget: 1, state: 'ok' },
       ],
@@ -703,7 +703,7 @@ export class SceneManager {
   #chapterTwin() {
     const [start, end] = CH.twin;
     return {
-      id: 'twin', title: 'التوأم الرقمي', start, end,
+      id: 'twin', title: 'داخل المحرك', start, end,
       onEnter: () => {
         this.#applyBaseline({ twin: 1, readout: 1 });
         // Declared, not inherited from chapter three: seeking straight into
@@ -736,7 +736,7 @@ export class SceneManager {
         }
 
         if (t > 1.0 && t < 6.0) {
-          this.hud.say('التوأم الرقمي نسخة رقمية تعرض حالة المحرك.');
+          this.hud.say('هنا نرى الأجزاء داخل المحرك وحالتها.');
         } else if (t >= 6.0 && t < 10.4) {
           this.hud.say('توضع النسخة الرقمية فوق المحرك أمام عينيك.');
         } else if (t >= 10.4) {
