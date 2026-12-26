@@ -32,6 +32,10 @@
     <div class="card stack"><div class="row" style="justify-content:space-between"><h3>ارجع في عمر المحرك</h3><span class="legend" id="leg"></span></div>
       <label for="cyc" class="muted">الدورة المعروضة: <b class="num" id="cycv"></b></label><input type="range" id="cyc" min="1"><div id="chart"></div></div>
     <div class="card stack"><h3>لماذا هذا الرقم؟</h3><p id="why"></p><div class="bars" id="shap"></div><p class="small muted">الطريقة اسمها SHAP. توزع الفرق بين المتوسط وهذا التوقع على الحساسات. تشرح سلوك النموذج، ولا تثبت سبب العطل.</p></div>
+    <div class="card stack" id="insight"><h3>ماذا نستنتج من هذا التوقع؟</h3><ul class="clean" id="found"></ul>
+      <label for="fly">كم رحلة في اليوم؟ <b id="flyv"></b></label><input type="range" id="fly" min="1" max="8" value="4"><p class="note" id="when"></p></div>
+    <div class="card stack"><h3>رأي ثانٍ: ماذا حدث لمحركات تشبهه؟</h3><p id="simt"></p><div id="sim"></div><p class="small muted" id="simn"></p></div>
+    <div class="card stack"><h3>لو عادت قراءة واحدة إلى الطبيعي</h3><p class="muted">نعيد كل قراءة وحدها إلى متوسط المحرك السليم، ثم نسأل النموذج مرة أخرى.</p><div class="bars" id="rest"></div><p class="small muted">يبيّن على أي قراءة يعتمد التوقع. لا يعني أن إصلاح جزء سيعيد هذه الدورات، لأن القراءات في الواقع تتغير معًا.</p></div>
   </div>
 </div></section>
 
@@ -61,7 +65,9 @@
 <script src="../data/metrics.js"></script>
 <script src="../data/comparison.js"></script>
 <script src="../js/app.js"></script>
+<script src="../data/similar.js"></script>
 <script src="../js/ops.js"></script>
+<script src="../js/insights.js"></script>
 <script src="../js/lab.js"></script>
 </body>
 </html>

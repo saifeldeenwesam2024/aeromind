@@ -35,7 +35,7 @@ export const LIVE = {
   levelAr: { alert: 'تنبيه', watch: 'مراقبة', normal: 'سليم' }[p.level],
   state: { alert: 'fault', watch: 'warn', normal: 'ok' }[p.level],
   cap: AeroMind.model.cap,
-  top: top.map((e) => ({ name: NAMES[e.f], cycles: e.v })),
+  top: top.map((e) => ({ f: e.f, name: NAMES[e.f], cycles: e.v })),
   shift,
   sensor: (f) => x[F.indexOf(f)],
   /** Real Ps30 history of this engine, replayed on the telemetry panel. */

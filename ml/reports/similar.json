@@ -1,0 +1,16 @@
+{
+ "k": 25,
+ "cv_rmse": {
+  "5": 21.01,
+  "9": 20.5,
+  "15": 19.82,
+  "25": 19.31
+ },
+ "agree": 15,
+ "test_mae": 14.77,
+ "model_mae": 12.27,
+ "n_agree": 91,
+ "n_differ": 9,
+ "model_mae_agree": 12.36,
+ "model_mae_differ": 11.44
+}

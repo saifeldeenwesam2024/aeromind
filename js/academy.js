@@ -1,4 +1,4 @@
-/* Training library: 12 short lessons with one question each, practical cases on
+/* Training library: six first-person clips, 12 short lessons with one question each, practical cases on
    real test engines, and a glossary. Progress stays in localStorage. */
 (function () {
   "use strict";
@@ -36,22 +36,33 @@
   ];
   const CASES = [ex.alert, ex.normal, ex.watch, ex.wrong, 34].filter((v, i, a) => a.indexOf(v) === i);
   const WORDS = [["RUL", "العمر المتبقي: عدد الدورات قبل الوصول إلى حد التآكل."], ["الدورة (Cycle)", "تشغيل واحد كامل للمحرك، ويشبه رحلة واحدة."], ["الصيانة التنبؤية", "صيانة تعتمد على حالة المحرك، لا على موعد ثابت فقط."], ["C-MAPSS", "برنامج محاكاة محركات من ناسا. منه جاءت بيانات المشروع."], ["SHAP", "طريقة تحسب كم أضافت كل قراءة إلى التوقع أو خصمت منه."], ["Gradient Boosting", "نموذج يجمع أشجار قرار صغيرة، كل شجرة تصحح خطأ ما قبلها."], ["MAE", `متوسط الخطأ بالدورات. في اختبارنا ${fmt(AEROMIND_METRICS.test.mae_capped, 1)}.`], ["RMSE", `مقياس خطأ يعاقب الأخطاء الكبيرة أكثر. في اختبارنا ${fmt(AEROMIND_METRICS.test.rmse_capped, 1)}.`], ["Recall", "من كل المحركات الحرجة، كم محركًا نبّهنا إليه."], ["Precision", "من كل التنبيهات، كم تنبيهًا كان صحيحًا."], ["المنظار (Borescope)", "كاميرا رفيعة ترى داخل المحرك دون فكه."], ["التوأم الرقمي", "نسخة مرئية من المحرك تتغير مع قراءاته."], ["HPC", "الضاغط العالي، وهو الجزء الذي يتآكل في هذه البيانات."], ["HPT / LPT", "التوربين العالي والتوربين المنخفض."], ["FOD", "جسم غريب يدخل المحرك وقد يتلفه، مثل حصاة أو أداة منسية."], ["نسبة التحويل", "الهواء المار حول القلب مقارنة بالهواء المار داخله."]];
+  const V = window.AEROMIND_CLIPS, seen = () => V.filter((c) => done["v" + c.id]).length; let player = null;
   let cur;
   const count = () => L.filter((_, i) => done["l" + i]).length;
   function toc() {
-    let g = "", h = "";
+    let g = "", h = `<h3>بعين المهندس</h3><button data-l="clips" aria-current="${cur === "clips"}"><i style="border:0"></i>كل الفيديوهات</button>` + V.map((c) => `<button data-l="v-${c.id}" class="${done["v" + c.id] ? "done" : ""}" aria-current="${cur === "v-" + c.id}"><i></i>${c.title}</button>`).join("");
     L.forEach((l, i) => { if (l[0] !== g) h += `<h3>${(g = l[0])}</h3>`; h += `<button data-l="${i}" class="${done["l" + i] ? "done" : ""}" aria-current="${cur === String(i)}"><i></i>${l[1]}</button>`; });
     $("#toc").innerHTML = h + `<h3>التطبيق</h3><button data-l="cases" class="${CASES.every((c) => done["c" + c]) ? "done" : ""}" aria-current="${cur === "cases"}"><i></i>حالات عملية</button><button data-l="words" aria-current="${cur === "words"}"><i style="border:0"></i>قاموس المصطلحات</button>`;
-    $("#ptext").textContent = `أكملت ${count()} من ${L.length} درسًا`; $("#pbar").style.width = (count() / L.length) * 100 + "%";
+    $("#ptext").textContent = `شاهدت ${seen()} من ${V.length} فيديوهات، وأكملت ${count()} من ${L.length} درسًا`; $("#pbar").style.width = ((count() + seen()) / (L.length + V.length)) * 100 + "%";
   }
   function open(k, jump) {
-    cur = String(k); history.replaceState(null, "", `?lesson=${cur}`); toc(); const box = $("#lesson"); box.onclick = null; box.oninput = null;
-    if (cur === "cases") cases(box); else if (cur === "words") words(box); else lesson(box, +cur);
+    cur = String(k); history.replaceState(null, "", `?lesson=${cur}`); toc(); const box = $("#lesson"); box.onclick = null; box.oninput = null; player?.stop(); player = null;
+    if (cur === "clips") clips(box); else if (cur.startsWith("v-")) clip(box, V.find((c) => "v-" + c.id === cur)); else if (cur === "cases") cases(box); else if (cur === "words") words(box); else lesson(box, +cur);
     if (jump) scrollTo({ top: innerWidth < 940 ? box.getBoundingClientRect().top + scrollY - 80 : 0 });
+  }
+  const card = (c) => `<button class="clip" data-go="v-${c.id}"><span class="pic"><img src="../assets/video/${c.id}.jpg" alt="" width="1280" height="720" loading="lazy"><em class="num">0:${c.dur}</em>${done["v" + c.id] ? '<u>شاهدته</u>' : ""}</span><b>${c.title}</b><span class="small muted">${c.about}</span></button>`;
+  function clips(box) {
+    box.innerHTML = `<h2>شاهد العمل بعين المهندس</h2><p>ستة فيديوهات قصيرة لما يراه المهندس داخل النظارة وهو يعمل. في منتصف كل فيديو سؤال، ولا يكمل إلا بعد أن تجيب. المشاهد محاكاة ثلاثية الأبعاد، وليست تصويرًا حقيقيًا.</p><div class="clips">${V.map(card).join("")}</div>`;
+    box.onclick = (e) => { const b = e.target.closest("[data-go]"); if (b) open(b.dataset.go, true); };
+  }
+  function clip(box, c) {
+    const i = V.indexOf(c), nx = V[i + 1]; box.innerHTML = `<span class="muted">الفيديو ${fmt(i + 1)} من ${fmt(V.length)}</span><h2>${c.title}</h2><p>${c.about}</p><div id="player"></div><div class="row"><button class="btn line" data-go="${c.lesson}">الدرس: ${L[c.lesson][1]}</button><button class="btn" data-go="${nx ? "v-" + nx.id : "0"}">${nx ? "الفيديو التالي" : "إلى الدروس"}</button></div>`;
+    player = PLAYER.mount($("#player"), c, { onDone: () => { done["v" + c.id] = 1; save(); toc(); } });
+    box.onclick = (e) => { const b = e.target.closest("[data-go]"); if (b) open(b.dataset.go, true); };
   }
   function lesson(box, i) {
     const [, title, text, fig, [q, opts, why]] = L[i], order = opts.map((_, j) => (j + i) % opts.length);
-    box.innerHTML = `<span class="muted">الدرس ${fmt(i + 1)} من ${fmt(L.length)}</span><h2>${title}</h2>${text}${fig ? '<div id="fig" class="stack"></div>' : ""}<div class="quiz"><h3>${q}</h3>${order.map((j) => `<button class="opt" data-o="${j}">${opts[j]}</button>`).join("")}<p id="ans" role="status" style="margin-top:10px"></p></div><div class="row"><a class="btn line only-s" href="#toc">كل الدروس</a><button class="btn" data-go="${i + 1 < L.length ? i + 1 : "cases"}">${i + 1 < L.length ? "الدرس التالي" : "إلى الحالات العملية"}</button></div>`;
+    box.innerHTML = `<span class="muted">الدرس ${fmt(i + 1)} من ${fmt(L.length)}</span><h2>${title}</h2>${text}${fig ? '<div id="fig" class="stack"></div>' : ""}${V.filter((c) => c.lesson === i).map((c) => `<div class="see">${card(c)}</div>`).join("")}<div class="quiz"><h3>${q}</h3>${order.map((j) => `<button class="opt" data-o="${j}">${opts[j]}</button>`).join("")}<p id="ans" role="status" style="margin-top:10px"></p></div><div class="row"><a class="btn line only-s" href="#toc">كل الدروس</a><button class="btn" data-go="${i + 1 < L.length ? i + 1 : "cases"}">${i + 1 < L.length ? "الدرس التالي" : "إلى الحالات العملية"}</button></div>`;
     if (fig) fig($("#fig"));
     box.onclick = (e) => {
       const g = e.target.closest("[data-go]"); if (g) return open(g.dataset.go, true);
@@ -80,6 +91,6 @@
     draw(""); $("#wq").oninput = (e) => draw(e.target.value);
   }
   $("#toc").onclick = (e) => { const b = e.target.closest("button"); if (b) open(b.dataset.l, true); };
-  const p = param("lesson"), first = L.findIndex((_, i) => !done["l" + i]);
-  open(p === "cases" || p === "words" || (p !== null && L[+p]) ? p : first < 0 ? "cases" : first);
+  const p = param("lesson"), q = param("clip");
+  open(V.some((c) => c.id === q) ? "v-" + q : V.some((c) => "v-" + c.id === p) || p === "cases" || p === "words" || (p && L[+p]) ? p : "clips");
 })();

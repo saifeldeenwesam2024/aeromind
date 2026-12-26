@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>عين المهندس | AeroMind</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="محاكاة ثلاثية الأبعاد لما يراه المهندس داخل النظارة أثناء الفحص.">
+<link rel="icon" href="../assets/img/logo.svg">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
+<style>
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;src:url("../assets/fonts/IBMPlexSansArabic-Medium.ttf")}
+@font-face{font-family:"IBM Plex Sans Arabic";font-weight:700;src:url("../assets/fonts/IBMPlexSansArabic-Bold.ttf")}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#0b1b33;color:#e8f1fb;font:500 16px/1.7 "IBM Plex Sans Arabic",sans-serif;overflow:hidden}
+#stage{position:absolute;inset:0;display:grid;place-items:center}
+#view{position:relative;width:min(100vw,177.78vh);aspect-ratio:16/9;touch-action:none;cursor:grab}
+#view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}#hud{pointer-events:none}
+#ui{position:absolute;inset-inline:0;bottom:0;padding:10px 16px 14px;display:grid;gap:8px;background:linear-gradient(transparent,rgba(6,15,30,.88))}
+#cap{justify-self:center;background:rgba(6,15,30,.86);border-radius:9px;padding:5px 16px;font-size:clamp(15px,1.8vw,21px);text-align:center}#cap:empty{display:none}
+.r{display:flex;gap:10px;align-items:center}button,a{font:inherit;color:#fff;background:#1668c7;border:0;border-radius:8px;padding:6px 16px;cursor:pointer;text-decoration:none;white-space:nowrap}
+button.l,a.l{background:#1b3458}input{flex:1;direction:ltr;accent-color:#5cd0ea;min-width:60px}
+#msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
+.rec #ui{display:none}:focus-visible{outline:3px solid #5cd0ea;outline-offset:2px}
+</style>
+</head>
+<body>
+<div id="stage"><div id="view" tabindex="0" aria-label="المشهد. اسحب لتنظر حولك."><canvas id="gl"></canvas><canvas id="hud" width="1280" height="720"></canvas></div></div>
+<div id="ui"><div id="cap" role="status"></div><div class="r"><button id="play">إيقاف</button><input type="range" id="seek" min="0" step="0.05" value="0" aria-label="وقت المشهد"><button class="l" id="centre">أعد النظر للأمام</button><a class="l" id="back" href="../pages/academy.html">المكتبة</a></div></div>
+<div id="msg">جارٍ تجهيز المشهد…</div>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../js/clips.js"></script>
+<script type="module" src="./src/fpv.js"></script>
+</body>
+</html>

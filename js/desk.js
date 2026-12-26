@@ -2,7 +2,7 @@
   "use strict";
   const { $, fmt, tag, SENSORS, LEVEL_TEXT, db, toast, param } = UI, A = AeroMind, F = A.model.features;
   const O = OPS;
-  const STEPS = O.STEPS;
+  const STEPS = O.STEPS, HOW = { 0: "safe", 2: "sensor", 3: "scope" };
   const STATUS = { open: "بانتظار المهندس", review: "بانتظار اعتماد المدير", closed: "مغلق" };
   const FIND = ["لم أجد مشكلة ظاهرة", "وجدت تآكلًا أو اتساخًا", "أشك في حساس معطل", "يحتاج إلى فحص أعمق"];
   const fleet = AEROMIND_ENGINES.map((e) => ({ id: e.id, cycle: e.x.length, ...A.predict(e.x[e.x.length - 1]) })).sort((a, b) => a.rul - b.rul);
@@ -73,7 +73,7 @@
     ];
     $("#view").innerHTML = `<div class="grid g2">${me}${mine.length > 1 ? `<label>أمر الفحص<select id="pickOrder">${mine.map((m) => `<option value="${m.id}" ${m.id === o.id ? "selected" : ""}>المحرك ${m.engine} (${m.id})</option>`).join("")}</select></label>` : ""}</div>
     <div class="grid g2" style="margin-top:14px"><div class="card stack"><div class="row" style="justify-content:space-between"><h3>فحص المحرك ${fmt(o.engine)}</h3>${tag(o.level)}</div><p class="muted">المسؤول: ${O.person(o.engineer)?.role || "غير محدد"}. الطائرة <span class="num">${O.planeOf(o.engine).name}</span>.</p>
-      ${STEPS.map((s, i) => `<label class="check"><input type="checkbox" data-i="${i}" ${o.checks.includes(i) ? "checked" : ""}><span>${s}</span></label>`).join("")}
+      ${STEPS.map((s, i) => `<div class="checkrow"><label class="check"><input type="checkbox" data-i="${i}" ${o.checks.includes(i) ? "checked" : ""}><span>${s}</span></label>${HOW[i] ? `<a href="academy.html?clip=${HOW[i]}">شاهد كيف</a>` : ""}</div>`).join("")}
       <p class="small muted">خطوات تعليمية مبسطة، وليست إجراء صيانة معتمدًا.</p>
       <label>ماذا وجدت؟<select id="finding"><option value="">اختر النتيجة</option>${FIND.map((f) => `<option ${f === o.finding ? "selected" : ""}>${f}</option>`).join("")}</select></label>
       <label>ملاحظة<textarea id="note" rows="3" maxlength="400">${esc(o.note)}</textarea></label>

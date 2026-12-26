@@ -47,8 +47,23 @@
     $("#band").style.left = pc(p.low); $("#band").style.width = pc(p.high - p.low); $("#pin").style.left = pc(p.rul);
     $("#ms").innerHTML = `حُسب التوقع والتفسير الآن في متصفحك خلال ${fmt(dt, 1)} ملّي ثانية. المدى المرجح مصمم ليشمل القيمة الحقيقية في 80% من الحالات، وشملها في ${fmt(AEROMIND_METRICS.test.interval_coverage * 100)}% من محركات الاختبار.`;
     $("#toTwin").href = `twin.html?engine=${eng.id}&cycle=${cyc}`;
-    truth(); chart(); why(phi, p);
+    truth(); chart(); why(phi, p); insight(p);
   }
+  const I = INSIGHT, SR = AEROMIND_SIMILAR.report;
+  function insight(p) {
+    const c = eng.x.slice(0, cyc).map((r) => A.predict(r).rul), o = I.onset(c), d = I.drop(c), s = I.similar(x), r = I.restore(x), diff = Math.round(p.rul - s.median), L = [];
+    if (!edited) { L.push(o ? `بقي التوقع تحت 100 دورة منذ الدورة ${fmt(o)}. قبلها كانت القراءات تشبه محركًا سليمًا.` : "لم تبتعد القراءات عن المحرك السليم بشكل ثابت حتى هذه الدورة.");
+      if (d !== null && o) L.push(d >= 3 ? `نزل التوقع ${UI.cycles(d)} خلال آخر 20 دورة. ${d > 26 ? "هذا أسرع من مرور الدورات نفسها، فالتآكل صار أوضح في القراءات." : d < 14 ? "هذا أبطأ من مرور الدورات، فلا تعتمد على رقم واحد." : "هذا قريب من المتوقع مع مرور الدورات."}` : "التوقع شبه ثابت خلال آخر 20 دورة."); }
+    else L.push("القيم معدّلة يدويًا، لذلك لا نحسب سرعة التغير.");
+    const t = OPS.causes({ id: `lab${eng.id}-${edited ? x.join() : ""}`, cycle: cyc, last: x })[0]; if (t && t.v < -0.5) L.push(`ابدأ بقراءة «${t.name}» عند ${OPS.MODULE[t.mod]}، فهي التي خفّضت التوقع أكثر من غيرها.`);
+    $("#found").innerHTML = L.map((q) => `<li>${q}</li>`).join("");
+    const n = +$("#fly").value, a = I.due(p, n, false), b = I.due(p, n, true); $("#flyv").innerHTML = fmt(n);
+    $("#when").innerHTML = a === null ? "لا نعطي موعدًا الآن. القراءات ما زالت تشبه محركًا سليمًا، فأعد التوقع بعد رحلات أكثر." : a === 0 ? "التوقع داخل منطقة التنبيه الآن. يُقترح ترتيب الفحص دون انتظار، والقرار للمهندس المعتمد." : `يصل التوقع إلى منطقة التنبيه ${I.days(a)}. وبأقل تقدير: ${b === 0 ? "قد يكون وصل إليها بالفعل" : I.days(b)}. خطط للموعد الأقرب.`;
+    $("#simt").innerHTML = `بحثنا في محركات التدريب عن أقرب ${fmt(SR.k)} محركًا في القراءات. نصفها عاش ${fmt(s.median)}${s.median >= M.cap ? " أو أكثر" : ""} ${UI.cycWord(s.median)} على الأقل بعد هذه الحالة. ${Math.abs(diff) <= SR.agree ? "وهذا قريب من توقع النموذج." : `والفرق عن توقع النموذج ${fmt(Math.abs(diff))} ${UI.cycWord(Math.abs(diff))}.`}`;
+    $("#sim").innerHTML = I.dots(s, p.rul); $("#simn").innerHTML = `هذه الطريقة أضعف من النموذج: خطؤها ${fmt(SR.test_mae, 1)} دورة مقابل ${fmt(SR.model_mae, 1)}. وفي الاختبار لم يكن اختلاف الرأيين علامة على خطأ أكبر. فائدتها أنها تعرض أمثلة حقيقية من البيانات.`;
+    const m = Math.max(1, ...r.map((q) => q.gain)); $("#rest").innerHTML = r.length ? r.map((q) => `<div class="bar"><span>${q.name}</span><span class="track plus"><span class="fill" style="left:0;width:${(q.gain / m) * 100}%;background:#1668c7"></span></span><span class="num">+${q.gain.toFixed(1)}</span></div>`).join("") : "<p>لا توجد قراءة واحدة ترفع التوقع بأكثر من دورة. القراءات قريبة من الطبيعي أصلًا.</p>";
+  }
+  $("#fly").oninput = () => insight(A.predict(x));
   function truth() {
     const box = $("#truth"), r = eng.rul + eng.x.length - cyc, p = A.predict(x).rul;
     box.hidden = !shown || edited; $("#reveal").disabled = edited; $("#reveal").textContent = shown ? "أخفِ العمر الحقيقي" : "اكشف العمر الحقيقي";
@@ -103,4 +118,5 @@
     s.onerror = () => ($("#pres").textContent = "تعذّر تحميل ملف المقارنة data/parity.js."); document.body.append(s);
   };
   load(+param("engine") || ex.alert);
+  if (location.hash.length > 1) document.querySelector(location.hash)?.scrollIntoView();
 })();
