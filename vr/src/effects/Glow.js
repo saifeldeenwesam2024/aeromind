@@ -271,11 +271,11 @@ export function createLightShaftMaterial(options = {}) {
 
       void main() {
         // Fade along the cone (uv.y runs from apex to base on a ConeGeometry).
-        float along = pow(1.0 - vUv.y, uFalloff);
+        float along = pow(max(1.0 - vUv.y, 0.0), uFalloff);
 
         // Grazing angles are thicker: that is what sells the volume.
         float grazing = 1.0 - abs(dot(normalize(vWorldNormal), normalize(vViewDir)));
-        grazing = pow(grazing, 1.4);
+        grazing = pow(max(grazing, 0.0), 1.4);
 
         // Slow density drift, as if dust were moving through the beam.
         float drift = 0.85 + 0.15 * sin(vUv.x * 18.0 + uTime * 0.5)
@@ -338,7 +338,7 @@ export function createGroundGlowMaterial(options = {}) {
         float r = length(p) * 2.0;
         if (r > 1.0) discard;
 
-        float core = pow(1.0 - r, 2.4);
+        float core = pow(max(1.0 - r, 0.0), 2.4);
         float ring = smoothstep(0.9, 1.0, sin(r * uRings * 6.2831853 - uTime * 1.2)) * 0.35;
         float sweep = smoothstep(0.02, 0.0, abs(r - fract(uTime * 0.35))) * 0.6;
         float a = (core + ring * (1.0 - r) + sweep * (1.0 - r)) * uIntensity * uProgress;
@@ -492,9 +492,9 @@ export const CinematicGradeShader = {
     uTime: { value: 0 },
     /** Global fade-to-black used by the story director. */
     uFade: { value: 1.0 },
-    uVignette: { value: 0.5 },
+    uVignette: { value: 0.22 },
     uAberration: { value: 0.0012 },
-    uGrain: { value: 0.035 },
+    uGrain: { value: 0.014 },
     uTint: { value: new Vector3(1.0, 1.005, 1.03) },
   },
   vertexShader: /* glsl */ `

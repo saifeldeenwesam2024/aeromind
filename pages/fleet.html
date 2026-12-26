@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليل الطائرات | AeroMind</title>
+<meta name="description" content="تحليل محركي كل طائرة: العمر المتبقي والقراءات المتغيرة والمهندس المسؤول.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap row"><div><h1>تحليل الطائرات</h1><p>قارن محركي الطائرة، واعرف أي قراءة تغيّرت، ومن يعمل عليها.</p></div>
+  <div class="row"><label for="pick">الطائرة</label><select id="pick" style="width:auto"></select></div></div></section>
+<section class="section"><div class="wrap stack">
+  <div class="ops">
+    <div class="stack"><div class="card stack"><div class="row" style="justify-content:space-between"><h2 id="name"></h2><span id="level"></span></div><p id="verdict"></p><div class="grid g2" id="engines"></div></div>
+      <div class="card stack"><div class="row" style="justify-content:space-between"><h3>العمر المتوقع عبر الدورات</h3><span class="legend" id="leg"></span></div><div id="trend"></div><p class="small muted">المحركان لا يبدآن في اليوم نفسه، لذلك يختلف عدد الدورات. الأحمر منطقة التنبيه، والأصفر منطقة المراقبة.</p></div></div>
+    <div class="bay stack"><div id="jet" style="max-width:300px;margin:auto"></div><h3>المهندس والمهمة</h3><div id="jobs"></div></div>
+  </div>
+  <div class="card stack"><h3>أي قراءة تغيّرت أكثر؟</h3><p class="muted">صفر يعني أن القراءة تشبه محركًا سليمًا. 100% تعني أنها تشبه محركًا قرب نهاية عمره.</p><div class="scroll"><table id="sensors"></table></div></div>
+</div></section>
+<section class="section white"><div class="wrap stack"><div class="row" style="justify-content:space-between"><h2>كل الطائرات</h2><div class="row"><label for="sort">رتّب حسب</label><select id="sort" style="width:auto"><option value="rul">الأقل عمرًا</option><option value="gap">الفرق بين المحركين</option><option value="id">رقم الطائرة</option></select></div></div>
+  <div class="scroll" style="max-height:560px;overflow:auto"><table id="all"></table></div>
+  <p class="small muted">المحركات من ملف اختبار ناسا (محاكاة). جمع كل محركين في طائرة مثال للشرح، وليس بيانات شركة طيران.</p></div></section>
+</main>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/ops.js"></script>
+<script src="../js/fleet.js"></script>
+</body>
+</html>

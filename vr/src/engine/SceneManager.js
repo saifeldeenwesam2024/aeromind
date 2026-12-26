@@ -157,7 +157,7 @@ export class SceneManager {
       color: 0x0a1523, density: 0.03, layers: this.budget.hazeLayers,
       radius: 34, height: 8,
     });
-    this.fog.snap(0.03, 0);
+    this.fog.snap(0.014, 0);
 
     /** @type {DustField} */
     this.dust = new DustField({
@@ -487,14 +487,14 @@ export class SceneManager {
       title: 'AeroMind',
       bullets: ['نتوقع', 'نساعد', 'نخطط'],
       width: 6.8, aspect: 2.4,
-    }).place(0, 2.95, 8.2, facing);
+    }).place(0, 2.9, 5.2, facing);
 
     /** @type {TitleCard} */
     this.cardFinal = new TitleCard({
       title: 'القرار للمهندس',
       subtitle: 'نموذج أولي لدعم القرار وليس نظام سلامة معتمدًا',
       width: 6.8, aspect: 2.6,
-    }).place(0, 2.95, 8.2, facing);
+    }).place(0, 2.9, 5.2, facing);
 
     /** @type {TitleCard[]} */
     this.cards = [this.cardOpen, this.cardImpact, this.cardClose, this.cardFinal];
@@ -569,8 +569,9 @@ export class SceneManager {
       id: 'title', title: 'البداية', start, end,
       onEnter: () => {
         this.#applyBaseline({ hud: 0, boot: false });
-        this.lights.setPreset('black');
-        this.fog.snap(0.05, 0);
+        // The bay is already readable behind the title; it never opens on black.
+        this.lights.setPreset('finale');
+        this.fog.snap(0.02, 0);
         this.grid.setOpacity(0);
         this.dust.setOpacity(0);
         this.engine.setSpin(0);
@@ -582,7 +583,7 @@ export class SceneManager {
       },
       onUpdate: (t) => {
         // A slow fade up from black, a hold, then back down.
-        this.fade = envelope(t, 0.6, 10.6, 1.8, 1.6);
+        this.fade = lerp(0.35, 1, envelope(t, 0, 11, 1.0, 0.8));
         if (t > 1.6 && t < 9.4) this.cardOpen.show(1);
         else this.cardOpen.hide();
       },
@@ -608,8 +609,8 @@ export class SceneManager {
         this.engine.setOverlayOpacity(0);
         this.scanBeam.setIntensity(0);
         this.lights.setPreset('reveal');
-        this.fog.setDensity(0.036);
-        this.fog.setHaze(1);
+        this.fog.setDensity(0.022);
+        this.fog.setHaze(0.35);
         this.dust.setOpacity(1);
         this.dust.setAgitation(0.15);
         // A stopped engine still windmills gently in a draughty hangar.
@@ -625,7 +626,7 @@ export class SceneManager {
         );
       },
       onUpdate: (t, p) => {
-        this.fade = progress(t, 0, 2.2, Ease.outCubic);
+        this.fade = lerp(0.35, 1, progress(t, 0, 0.9, Ease.outCubic));
 
         // A slow push in, so the space opens up around the viewer.
         const push = Ease.inOutCubic(p);
@@ -633,7 +634,7 @@ export class SceneManager {
         this.rig.faceTo(lerp(-0.16, -0.05, push));
 
         // Fog thins as the eye adapts.
-        this.fog.setDensity(lerp(0.05, 0.026, push));
+        this.fog.setDensity(lerp(0.022, 0.014, push));
       },
     };
   }
@@ -1063,7 +1064,7 @@ export class SceneManager {
         this.hud.clearNarration();
         this.hud.setStatus({ mode: 'انتظار', link: 'محاكاة' });
         this.lights.setPreset('finale');
-        this.fog.setDensity(0.05);
+        this.fog.setDensity(0.02);
         this.engine.setOverlayOpacity(0);
         this.twin.setOpacity(0);
         this.bloom = { strength: 0.66, radius: 0.88, threshold: 0.6 };

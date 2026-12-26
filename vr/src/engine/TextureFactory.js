@@ -216,7 +216,7 @@ export function createBrushedMetal(options = {}) {
 export function createHangarFloor(size = 1024) {
   const { canvas, ctx } = createCanvas(size, size);
 
-  ctx.fillStyle = '#14181f';
+  ctx.fillStyle = '#7b8490';
   ctx.fillRect(0, 0, size, size);
 
   // Aggregate speckle.
@@ -224,7 +224,7 @@ export function createHangarFloor(size = 1024) {
     const x = Math.random() * size;
     const y = Math.random() * size;
     const r = Math.random() * 1.6;
-    const shade = 18 + Math.random() * 34;
+    const shade = 104 + Math.random() * 46;
     ctx.fillStyle = `rgba(${shade},${shade + 3},${shade + 8},${0.25 + Math.random() * 0.5})`;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -232,7 +232,7 @@ export function createHangarFloor(size = 1024) {
   }
 
   // Expansion joints on a 4-cell grid.
-  ctx.strokeStyle = 'rgba(6,8,12,0.85)';
+  ctx.strokeStyle = 'rgba(44,52,64,0.8)';
   ctx.lineWidth = 3;
   for (let i = 1; i < 4; i++) {
     const p = (size / 4) * i;
@@ -241,7 +241,7 @@ export function createHangarFloor(size = 1024) {
   }
 
   // Faded safety line.
-  ctx.strokeStyle = 'rgba(196,158,60,0.16)';
+  ctx.strokeStyle = 'rgba(226,178,52,0.6)';
   ctx.lineWidth = 10;
   ctx.beginPath();
   ctx.moveTo(size * 0.08, 0);
@@ -254,7 +254,7 @@ export function createHangarFloor(size = 1024) {
     const cy = Math.random() * size;
     const r = 40 + Math.random() * 160;
     const g = ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, 'rgba(0,0,0,0.22)');
+    g.addColorStop(0, 'rgba(20,26,36,0.12)');
     g.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = g;
     ctx.fillRect(cx - r, cy - r, r * 2, r * 2);
@@ -263,14 +263,14 @@ export function createHangarFloor(size = 1024) {
   // Roughness: darker = smoother = more reflective, giving a polished-but-worn
   // floor that catches the hangar lights.
   const rough = createCanvas(size, size);
-  rough.ctx.fillStyle = '#4a4a4a';
+  rough.ctx.fillStyle = '#b4b4b4';
   rough.ctx.fillRect(0, 0, size, size);
   for (let i = 0; i < 90; i++) {
     const cx = Math.random() * size;
     const cy = Math.random() * size;
     const r = 60 + Math.random() * 220;
     const g = rough.ctx.createRadialGradient(cx, cy, 0, cx, cy, r);
-    g.addColorStop(0, `rgba(${Math.random() > 0.5 ? 150 : 20},0,0,0.35)`);
+    g.addColorStop(0, `rgba(${Math.random() > 0.5 ? 210 : 130},150,150,0.35)`);
     g.addColorStop(1, 'rgba(0,0,0,0)');
     rough.ctx.fillStyle = g;
     rough.ctx.fillRect(cx - r, cy - r, r * 2, r * 2);

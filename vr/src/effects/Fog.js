@@ -50,7 +50,8 @@ export class FogSystem {
     /** @type {import('three').Scene} */
     this.scene = scene;
     /** @type {FogExp2} */
-    this.fog = new FogExp2(new Color(color).getHex(), density);
+    // Distant surfaces dissolve into a lit blue-grey, not into black.
+    this.fog = new FogExp2(0x2c4058, density);
     scene.fog = this.fog;
 
     /** @type {number} Density the system eases toward. */

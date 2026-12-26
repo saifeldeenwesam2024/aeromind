@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>كيف تعمل التقنية | AeroMind</title>
+<meta name="description" content="تابع محركًا واحدًا من قراءة الحساسات حتى قرار المهندس، بالأرقام الحقيقية للنموذج.">
+<link rel="icon" href="../assets/img/logo.svg">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<main id="main">
+<section class="phead"><div class="wrap row"><div><h1>كيف تعمل التقنية</h1><p>تابع محركًا واحدًا من قراءة الحساس حتى قرار المهندس. كل رقم هنا محسوب الآن.</p></div>
+  <div class="row"><label for="eng">المحرك</label><select id="eng" style="width:auto"></select></div></div></section>
+<section class="section white"><div class="wrap">
+  <div class="stage"><div><h2>1. الحساسات</h2><code>14 sensors</code></div><div class="stack"><p>بعد كل رحلة تصل 14 قراءة من داخل المحرك. هذه آخر قراءات المحرك المختار.</p><div class="cells" id="cells"></div></div></div>
+  <div class="stage"><div><h2>2. التنظيف</h2><code>rolling mean, 5 cycles</code></div><div class="stack"><p>القراءة الخام تتذبذب من رحلة إلى أخرى. نأخذ متوسط آخر 5 دورات فيظهر الاتجاه. المثال: حرارة خرج التوربين في المحرك 20.</p><div class="legend"><span style="--c:#a9bbd0">القراءة الخام</span><span style="--c:#1668c7">بعد المتوسط</span></div><div id="raw"></div></div></div>
+  <div class="stage"><div><h2>3. النموذج</h2><code>Gradient Boosting</code></div><div class="stack"><p id="treetext"></p><div class="treebox" id="tree"></div><p>كل شجرة تصحح جزءًا من خطأ ما قبلها. الرسم يبين كيف يقترب المجموع من التوقع النهائي.</p><label for="k">عدد الأشجار المستخدمة: <b class="num" id="kv"></b></label><input type="range" id="k" min="0"><div id="sum"></div></div></div>
+  <div class="stage"><div><h2>4. التفسير</h2><code>TreeSHAP</code></div><div class="stack"><p id="shaptext"></p><div class="bars" id="shap"></div></div></div>
+  <div class="stage"><div><h2>5. القرار</h2><code>RUL → level</code></div><div class="stack"><p id="decide"></p><div class="scroll"><table><tr><th>العمر المتوقع</th><th>الحالة</th><th>ماذا يحدث؟</th></tr><tr><td>30 دورة أو أقل</td><td id="l2"></td><td>يُقترح أمر فحص، ويذهب إلى المهندس المناسب</td></tr><tr><td>من 31 إلى 80</td><td id="l1"></td><td>متابعة أقرب وتخطيط للفحص</td></tr><tr><td>أكثر من 80</td><td id="l0"></td><td>المتابعة المعتادة</td></tr></table></div>
+    <div class="row"><a class="btn" id="go">افتح المحرك في المختبر</a><a class="btn line" href="desk.html">لوحة المهام</a><a class="btn line" id="vr">شاهده في VR</a></div></div></div>
+  <div class="stage" style="border:0"><div><h2>كيف بُني؟</h2></div><div class="stack"><div class="scroll"><table>
+    <tr><th>الجزء</th><th>التقنية</th><th>لماذا؟</th></tr>
+    <tr><td>البيانات</td><td>NASA C-MAPSS FD001</td><td>محاكاة منشورة لمحركات تعمل حتى العطل</td></tr>
+    <tr><td>التدريب</td><td>Python وscikit-learn</td><td>100 محرك للتدريب، و100 غيرها للاختبار</td></tr>
+    <tr><td>التشغيل</td><td>JavaScript داخل المتصفح</td><td>لا يحتاج إلى خادم ولا يرسل بياناتك</td></tr>
+    <tr><td>المهام</td><td>IndexedDB</td><td>تُحفظ أوامر الفحص على جهازك</td></tr>
+    <tr><td>العرض ثلاثي الأبعاد</td><td>Three.js وWebXR</td><td>يرى المهندس النتيجة حول المحرك</td></tr></table></div>
+    <p>النموذج لا يرى الشروخ ولا يحدد القطعة المعطلة، ولم يُجرَّب على طائرة. <a href="lab.html#evidence">نتائج الاختبار وحدوده</a></p></div></div>
+</div></section>
+</main>
+<script src="../data/model.js"></script>
+<script src="../data/engines.js"></script>
+<script src="../js/engine.js"></script>
+<script src="../data/metrics.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/ops.js"></script>
+<script src="../data/raw20.js"></script>
+<script src="../js/tech.js"></script>
+</body>
+</html>

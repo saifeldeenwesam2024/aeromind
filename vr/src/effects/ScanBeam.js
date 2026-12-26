@@ -128,7 +128,7 @@ export class ScanBeam {
           float stripes = 0.6 + 0.4 * sin(vUv.y * 120.0 - uTime * 9.0);
           float band = smoothstep(0.0, 0.35, vUv.y) * smoothstep(1.0, 0.65, vUv.y);
 
-          float a = radial * (0.35 + band * 0.65) * stripes * uIntensity * 0.5;
+          float a = radial * (0.35 + band * 0.65) * stripes * uIntensity * 0.14;
           if (a < 0.003) discard;
           gl_FragColor = vec4(uColor * a * 1.6, a);
         }
@@ -174,7 +174,7 @@ export class ScanBeam {
 
           // Rotating measurement ticks around the circumference.
           float ticks = step(0.86, fract(vUv.x * 48.0 + uTime * 0.12));
-          float a = (edge * 0.55 + inner * 0.5 + ticks * edge * 0.9) * uIntensity;
+          float a = (edge * 0.55 + inner * 0.5 + ticks * edge * 0.9) * uIntensity * 0.4;
           if (a < 0.003) discard;
           gl_FragColor = vec4(uColor * a * 1.8, a);
         }
@@ -243,7 +243,7 @@ export class ScanBeam {
     for (const m of this.subscribers) {
       m.uniforms.uScanZ.value = this.z;
       m.uniforms.uScanWidth.value = this.thickness;
-      m.uniforms.uScanEnergy.value = this.intensity;
+      m.uniforms.uScanEnergy.value = this.intensity * 0.35;
     }
   }
 

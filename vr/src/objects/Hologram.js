@@ -396,6 +396,31 @@ export class TitleCard {
     this.mesh.visible = false;
     this.mesh.frustumCulled = false;
 
+    // A soft dark plate keeps the type readable against a lit hangar.
+    /** @type {ShaderMaterial} */
+    this.plateMaterial = new ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      depthTest: false,
+      side: DoubleSide,
+      uniforms: { uOpacity: this.material.uniforms.uOpacity },
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+      fragmentShader: `
+        uniform float uOpacity;
+        varying vec2 vUv;
+        void main() {
+          vec2 d = abs(vUv - 0.5) * 2.0;
+          float a = (1.0 - smoothstep(0.55, 1.0, d.x)) * (1.0 - smoothstep(0.45, 1.0, d.y));
+          gl_FragColor = vec4(0.006, 0.014, 0.03, a * 0.86 * uOpacity);
+        }
+      `,
+    });
+    /** @type {Mesh} */
+    this.plate = new Mesh(new PlaneGeometry(width * 1.15, (width / aspect) * 0.95), this.plateMaterial);
+    this.plate.renderOrder = 29;
+    this.plate.frustumCulled = false;
+    this.mesh.add(this.plate);
+
     /** @type {Group} Scene graph node. */
     this.group = new Group();
     this.group.add(this.mesh);
@@ -452,6 +477,8 @@ export class TitleCard {
   /** Releases GPU resources. */
   dispose() {
     this.mesh.geometry.dispose();
+    this.plate.geometry.dispose();
+    this.plateMaterial.dispose();
     Glow.unregister(this.material);
     this.material.dispose();
     this.texture.dispose();

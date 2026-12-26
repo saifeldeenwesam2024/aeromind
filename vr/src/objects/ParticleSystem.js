@@ -137,7 +137,7 @@ export class DustField {
 
         void main() {
           vec4 sprite = texture2D(uSprite, gl_PointCoord);
-          float a = sprite.a * vFade * uOpacity;
+          float a = sprite.a * vFade * uOpacity * 0.35;
           if (a < 0.003) discard;
           gl_FragColor = vec4(uColor * a, a);
         }

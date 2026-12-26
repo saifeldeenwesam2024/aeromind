@@ -710,12 +710,12 @@ export class AircraftEngine {
 
         /** Antialiased contour lines at a fixed world-space spacing. */
         float contour(float value, float spacing) {
-          float f = abs(fract(value / spacing - 0.5) - 0.5) / fwidth(value / spacing);
+          float f = abs(fract(value / spacing - 0.5) - 0.5) / max(fwidth(value / spacing), 1e-5);
           return 1.0 - min(f, 1.0);
         }
 
         void main() {
-          float fresnel = pow(1.0 - abs(dot(normalize(vNormalW), normalize(vViewDir))), 2.1);
+          float fresnel = pow(max(1.0 - abs(dot(normalize(vNormalW), normalize(vViewDir))), 0.0), 2.1);
 
           // --- Mode 0: digital twin ----------------------------------------
           // Structural contour lines along the engine axis plus a rim glow.

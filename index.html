@@ -4,60 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AeroMind | مساعد ذكي للصيانة التنبؤية للطائرات</title>
-<meta name="description" content="مشروع طالب مصري يتوقع العمر المتبقي لمحركات الطائرات من قراءات الحساسات ويشرح السبب للمهندس.">
+<meta name="description" content="منصة تجريبية تتوقع العمر المتبقي لمحركات الطائرات، وتوضح السبب، وتوزع مهام الفحص، وتدرّب المهندسين الجدد.">
 <link rel="icon" href="assets/img/logo.svg">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <main id="main">
-<section class="hero"><div class="wrap">
-  <div>
-    <h1>قبل أن يتعطل المحرك، تتغير قراءاته ببطء.</h1>
-    <p>يقرأ AeroMind هذه التغيرات، ويقدّر كم دورة تشغيل بقيت للمحرك، ويشرح السبب لمهندس الصيانة.</p>
-    <div class="row"><a class="btn" href="pages/lab.html">جرّب النموذج بنفسك</a><a class="btn line" href="#tour">جولة في 5 دقائق</a></div>
+<section class="phead"><div class="wrap row">
+  <div><h1>لوحة العمليات</h1><p>AeroMind يقرأ حساسات محركات الطائرات، ويتوقع متى تحتاج إلى فحص، ويوضح السبب للمهندس.</p></div>
+  <button class="btn" id="tour">أول مرة هنا؟ خذ جولة</button>
+</div></section>
+
+<section class="section"><div class="wrap ops">
+  <div class="bay" id="apron-box">
+    <div class="row" style="justify-content:space-between"><h2>الأسطول الآن</h2><span class="small muted" id="speed"></span></div>
+    <p class="muted">كل طائرة لها محركان. لون المحرك هو حالته كما يتوقعها النموذج. اضغط على طائرة لترى تفاصيلها.</p>
+    <div class="filters" id="filters" style="margin-top:14px"></div>
+    <div class="apron" id="apron"></div>
+    <p class="small muted" style="margin-top:14px">المحركات والتوقعات من بيانات محاكاة ناسا والنموذج الحقيقي. توزيعها على طائرات مثال للشرح.</p>
   </div>
-  <figure>
-    <div id="heroChart"></div>
-    <div class="live"><div>دورة التشغيل<b class="num" id="hc">1</b></div><div>العمر المتبقي المتوقع<b class="num" id="hr">0</b></div><div id="hl"></div></div>
-    <figcaption>حرارة خرج التوربين في محرك الاختبار رقم <span id="hid"></span> من بيانات محاكاة ناسا. التوقع يحسبه النموذج الآن في متصفحك.</figcaption>
-  </figure>
+  <div class="card inspect" id="inspect" aria-live="polite"></div>
 </div></section>
 
-<section class="section white"><div class="wrap stack">
-  <h2>المشكلة في 30 ثانية</h2>
-  <div class="grid g3">
-    <div class="stack"><h3>المحرك يتآكل تدريجيًا</h3><p>مع كل رحلة تتآكل أجزاء المحرك قليلًا. لذلك تُفحص الطائرات في مواعيد منتظمة.</p></div>
-    <div class="stack"><h3>الإشارة صغيرة وموزعة</h3><p>يظهر التآكل كتغيرات بسيطة في حرارة وضغط وسرعة. كل قراءة وحدها قد تبدو عادية.</p></div>
-    <div class="stack"><h3>التوقيت يصنع الفرق</h3><p>إذا تأخر القرار تعطلت الطائرة والركاب. وإذا جاء مبكرًا جدًا استُبدلت قطعة ما زالت صالحة.</p></div>
-  </div>
-  <div class="note"><p><b>مثال من حياتنا:</b> تخيل أن سيارتك تخبرك أن جزءًا بدأ يضعف قبل أن تتوقف في الطريق. صيانة الطائرات أدق وأشد رقابة بكثير، لكن الفكرة نفسها: أن نعرف مبكرًا.</p></div>
+<section class="section white"><div class="wrap ops">
+  <div class="stack" id="crew-box"><div class="row" style="justify-content:space-between"><h2>من يعمل على ماذا؟</h2><a href="pages/desk.html">افتح لوحة المهام</a></div>
+    <div class="crew" id="crew"></div>
+    <p class="small muted">فريق تجريبي بلا أسماء. يختار النظام التخصص حسب الجزء الذي خفّض التوقع أكثر، ويستطيع المدير تغييره.</p></div>
+  <div class="stack" id="next-box"><h2>الأولى بالفحص</h2><div class="scroll"><table id="next"></table></div></div>
 </div></section>
 
-<section class="section"><div class="wrap stack">
-  <h2>كيف يساعد AeroMind؟</h2>
-  <p class="lead">أربع خطوات متصلة. المحرك الذي تختاره في الأولى يبقى معك حتى الأخيرة.</p>
-  <div class="grid g2" style="margin-top:26px">
-    <a class="card stack" href="pages/lab.html" style="text-decoration:none;color:inherit"><h3>1. نتوقع</h3><p>نموذج تعلّم آلي مدرَّب على 100 محرك يقدّر العمر المتبقي، ومعه مدى الخطأ المحتمل.</p><span class="tag real">نموذج يعمل فعلًا</span></a>
-    <a class="card stack" href="pages/twin.html" style="text-decoration:none;color:inherit"><h3>2. نفهم</h3><p>توأم رقمي يلوّن أجزاء المحرك حسب القراءات، فتعرف أين بدأ التغير.</p><span class="tag real">مرتبط بنفس البيانات</span></a>
-    <a class="card stack" href="pages/desk.html" style="text-decoration:none;color:inherit"><h3>3. نتصرف</h3><p>المدير ينشئ أمر فحص، والمهندس ينفذ الخطوات ويكتب ملاحظته، ثم يعتمدها المدير.</p><span class="tag real">قاعدة بيانات محلية</span></a>
-    <a class="card stack" href="pages/vr.html" style="text-decoration:none;color:inherit"><h3>4. نرى بعين المهندس</h3><p>تجربة VR تعرض التوقع وخطوات الفحص أمام المهندس وهو يعمل بيديه.</p><span class="tag watch">محاكاة لنظارة مستقبلية</span></a>
-  </div>
+<section class="section"><div class="wrap stack" id="flow-box">
+  <h2>ماذا يحدث من القراءة إلى القرار؟</h2>
+  <div class="flow card" id="flow" style="padding:26px 10px 10px;margin-top:18px"></div>
+  <p><a href="pages/tech.html">تابع محركًا واحدًا داخل كل خطوة بالأرقام</a></p>
 </div></section>
 
-<section class="section dark"><div class="wrap grid g2" style="align-items:center">
-  <div class="stack"><h2>النتيجة على 100 محرك لم يرها النموذج</h2><p class="muted">نعرض ما نجح وما فشل. التفاصيل ومصفوفة النتائج في مختبر الذكاء.</p><a class="btn line" href="pages/lab.html#evidence">شاهد كل النتائج</a></div>
-  <div class="grid g3"><div class="stat"><b class="num" id="s1"></b>دورة: متوسط الخطأ في توقع العمر</div><div class="stat"><b id="s2"></b>محركًا حرجًا وصله تنبيه</div><div class="stat"><b class="num" id="s3"></b>محرك حرج صُنّف «سليمًا»</div></div>
-</div></section>
-
-<section class="section white" id="tour"><div class="wrap grid g2">
-  <div class="stack"><h2>جولة المحكّم في 5 دقائق</h2><p class="lead">لا تحتاج إلى حساب أو كلمة مرور.</p><p class="muted">الموقع كله يعمل داخل المتصفح. لا تُرسل أي بيانات إلى خادم.</p></div>
-  <ol class="steps">
-    <li><b>شغّل توقعًا حقيقيًا.</b><br><a href="pages/lab.html">افتح المختبر</a>، اختر «محرك يحتاج إلى تنبيه»، ثم اكشف العمر الحقيقي.</li>
-    <li><b>جرّب أن تخدع النموذج.</b><br>اختر «مثال أخطأ فيه النموذج»، أو غيّر القراءات بنفسك.</li>
-    <li><b>شاهد المحرك يتغير.</b><br><a href="pages/twin.html">افتح التوأم الرقمي</a> واضغط «شغّل عمر المحرك».</li>
-    <li><b>أنشئ أمر فحص.</b><br><a href="pages/desk.html">افتح مكتب الصيانة</a> وبدّل بين المدير والمهندس.</li>
-    <li><b>ادخل الحظيرة.</b><br><a href="pages/vr.html">شغّل تجربة VR</a> على الشاشة أو بنظارة Cardboard.</li>
-  </ol>
+<section class="section white"><div class="wrap ops">
+  <div class="stack" id="learn-box"><h2>مهندس جديد؟ ابدأ من هنا</h2><p>مكتبة تدريب من 12 درسًا قصيرًا، من طريقة عمل المحرك حتى كتابة نتيجة الفحص. بعدها حالات عملية على محركات حقيقية من البيانات.</p>
+    <div id="learn"></div><a class="btn" href="pages/academy.html">افتح مكتبة التدريب</a></div>
+  <div class="stack"><h2>هل النموذج دقيق؟</h2><p id="proof"></p><p><a href="pages/lab.html#evidence">كل نتائج الاختبار</a></p></div>
 </div></section>
 </main>
 <script src="data/model.js"></script>
@@ -65,6 +50,7 @@
 <script src="js/engine.js"></script>
 <script src="data/metrics.js"></script>
 <script src="js/app.js"></script>
+<script src="js/ops.js"></script>
 <script src="js/home.js"></script>
 </body>
 </html>

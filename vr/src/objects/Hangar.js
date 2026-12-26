@@ -84,20 +84,20 @@ export class Hangar {
 
     /** @type {MeshStandardMaterial} Painted structural steel. */
     this.steel = this.#track(new MeshStandardMaterial({
-      color: 0x39424f,
+      color: 0xa9b4c2,
       map: this.assets.get('metal.structure.map'),
       roughnessMap: this.assets.get('metal.structure.roughness'),
       roughness: 0.72,
-      metalness: 0.82,
+      metalness: 0.35,
       envMap: env,
       envMapIntensity: 0.5,
     }));
 
     /** @type {MeshStandardMaterial} Darker wall panelling. */
     this.panel = this.#track(new MeshStandardMaterial({
-      color: 0x1b222c,
+      color: 0x8794a5,
       roughness: 0.86,
-      metalness: 0.35,
+      metalness: 0.05,
       envMap: env,
       envMapIntensity: 0.28,
       side: DoubleSide,
@@ -188,7 +188,7 @@ export class Hangar {
    * @private
    */
   #createAtmosphere() {
-    const material = createAtmosphereMaterial({ top: 0x03070d, bottom: 0x0a1826 });
+    const material = createAtmosphereMaterial({ top: 0x1a2838, bottom: 0x33475e });
     this._materials.add(material);
     const geometry = this.#trackGeo(new SphereGeometry(150, 24, 16));
     const dome = new Mesh(geometry, material);
@@ -205,11 +205,11 @@ export class Hangar {
    */
   #createFloor() {
     const material = this.#track(new MeshStandardMaterial({
-      color: 0x1e2530,
+      color: 0xaeb8c4,
       map: this.assets.get('floor.map'),
       roughnessMap: this.assets.get('floor.roughness'),
-      roughness: 0.4,
-      metalness: 0.55,
+      roughness: 0.95,
+      metalness: 0.12,
       envMap: this.assets.get('env.default'),
       envMapIntensity: 0.42,
     }));
@@ -383,7 +383,7 @@ export class Hangar {
     slats.forEach((g) => g.dispose());
 
     const door = new Mesh(merged, this.#track(new MeshStandardMaterial({
-      color: 0x232c37,
+      color: 0x74828f,
       roughness: 0.78,
       metalness: 0.55,
       envMap: this.assets.get('env.default'),

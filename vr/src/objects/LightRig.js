@@ -58,11 +58,11 @@ export class LightRig {
     /* ------------------------------------------------------------ ambient */
 
     /** @type {HemisphereLight} Sky/ground bounce. */
-    this.hemi = new HemisphereLight(0x2a4a70, 0x0a0e14, 0.42);
+    this.hemi = new HemisphereLight(0xd3e3f5, 0x55606e, 0.42);
     this.group.add(this.hemi);
 
     /** @type {AmbientLight} Floor of the exposure, keeps blacks from crushing. */
-    this.ambient = new AmbientLight(0x14233a, 0.35);
+    this.ambient = new AmbientLight(0x8fa6c2, 0.35);
     this.group.add(this.ambient);
 
     /* ---------------------------------------------------------------- key */
@@ -203,40 +203,40 @@ export class LightRig {
       // The hangar emerges: practicals first, then shape.
       case 'reveal':
         Object.assign(this.target, {
-          key: 11, fill: 0.28, rim: 17, ambient: 0.22, hemi: 0.26,
-          practicals: 4.6, shafts: 0.5, bounce: 2.0, holoSpill: 0, env: 0.5,
+          key: 20, fill: 0.7, rim: 20, ambient: 0.5, hemi: 0.75,
+          practicals: 9, shafts: 0.26, bounce: 2.0, holoSpill: 0, env: 1.0,
         });
         break;
 
       // Engineers at work under full hangar lighting.
       case 'working':
         Object.assign(this.target, {
-          key: 19, fill: 0.44, rim: 24, ambient: 0.28, hemi: 0.34,
-          practicals: 6.2, shafts: 0.36, bounce: 3.2, holoSpill: 0.6, env: 0.85,
+          key: 24, fill: 0.8, rim: 24, ambient: 0.5, hemi: 0.85,
+          practicals: 10, shafts: 0.2, bounce: 2.6, holoSpill: 0.6, env: 1.1,
         });
         break;
 
       // The AI dominates: practicals dim, holographic spill takes over.
       case 'analysis':
         Object.assign(this.target, {
-          key: 13, fill: 0.3, rim: 26, ambient: 0.24, hemi: 0.28,
-          practicals: 3.4, shafts: 0.28, bounce: 2.0, holoSpill: 4.5, env: 0.68,
+          key: 18, fill: 0.6, rim: 24, ambient: 0.4, hemi: 0.6,
+          practicals: 7, shafts: 0.16, bounce: 2.0, holoSpill: 3, env: 0.95,
         });
         break;
 
       // Everything green and clear — the fault is closed out.
       case 'resolved':
         Object.assign(this.target, {
-          key: 21, fill: 0.5, rim: 28, ambient: 0.32, hemi: 0.38,
-          practicals: 7.0, shafts: 0.42, bounce: 3.6, holoSpill: 2.6, env: 1.0,
+          key: 24, fill: 0.8, rim: 26, ambient: 0.5, hemi: 0.85,
+          practicals: 10, shafts: 0.2, bounce: 2.8, holoSpill: 1.6, env: 1.1,
         });
         break;
 
-      // Title-card lighting: dark, with just enough rim to read silhouettes.
+      // Title-card lighting: lower than working light, but the bay stays readable.
       case 'finale':
         Object.assign(this.target, {
-          key: 4, fill: 0.14, rim: 12, ambient: 0.11, hemi: 0.15,
-          practicals: 1.6, shafts: 0.5, bounce: 0.7, holoSpill: 1.3, env: 0.3,
+          key: 14, fill: 0.45, rim: 18, ambient: 0.3, hemi: 0.42,
+          practicals: 6, shafts: 0.24, bounce: 1.4, holoSpill: 0.8, env: 0.75,
         });
         break;
 
@@ -260,7 +260,7 @@ export class LightRig {
    */
   update(dt) {
     this._time += dt;
-    const k = 1.1;
+    const k = 2.6;
 
     this.key.intensity = damp(this.key.intensity, this.target.key, k, dt);
     this.fill.intensity = damp(this.fill.intensity, this.target.fill, k, dt);

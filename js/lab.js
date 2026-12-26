@@ -79,7 +79,7 @@
   $("#order").onclick = async () => {
     if (edited) return UI.toast("أمر الفحص يُنشأ من قراءات محرك فعلية. استعد الأصل أولًا.");
     const p = A.predict(x);
-    await UI.db.put({ id: `W-${Date.now().toString(36).toUpperCase()}`, engine: eng.id, cycle: cyc, rul: Math.round(p.rul), low: Math.round(p.low), high: Math.round(p.high), level: p.level, status: "open", created: new Date().toISOString(), checks: [], finding: "", note: "" });
+    const now = await UI.db.all(); await UI.db.put(OPS.make({ id: eng.id, cycle: cyc, last: x, ...p }, now)); OPS.flag("1");
     location.href = "desk.html?role=engineer";
   };
 
