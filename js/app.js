@@ -13,18 +13,17 @@
     ["pages/tech.html", "كيف تعمل التقنية", "M4 4h6v6H4zM14 14h6v6h-6zM6 11h2v5h5v2H6zM11 6h7v7h-2V8h-5z"],
     ["pages/lab.html", "مختبر الذكاء", "M9 2h6v2h-1v5l6 11c.5 1-.2 2-1.300 2H5.300C4.200 22 3.500 21 4 20l6-11V4H9z"],
     ["pages/airline.html", "البيئة والأثر", "M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z", "المشروع"],
-    ["pages/about.html", "عن المشروع", "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM11 7h2v2h-2zM11 11h2v6h-2z"],
   ];
   const file = location.pathname.split("/").pop() || "index.html", land = document.body.classList.contains("land");
   const nav = NAV.map(([h, t, d, group]) => `${group ? `<span class="ngroup">${group}</span>` : ""}<a href="${root}${h}"${h.endsWith(file) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>${t}</a>`).join("");
-  const links = land ? [["#problem", "المشكلة"], ["pages/risk.html", "توقع الخطر"], ["pages/academy.html", "مكتبة التدريب"], ["pages/about.html", "عن المشروع"], ["pages/dashboard.html", "ادخل المنصة"]].map(([h, t], i) => `<a href="${h}"${i === 4 ? ' class="go"' : ""}>${t}</a>`).join("") : `${nav}<p class="nstat"><i></i>النموذج يعمل داخل متصفحك. البيانات محاكاة من ناسا.</p>`;
+  const links = land ? [["#problem", "المشكلة"], ["pages/risk.html", "توقع الخطر"], ["pages/academy.html", "مكتبة التدريب"], ["pages/dashboard.html", "ادخل المنصة"]].map(([h, t], i) => `<a href="${h}"${i === 3 ? ' class="go"' : ""}>${t}</a>`).join("") : `${nav}<p class="nstat"><i></i>النموذج يعمل داخل متصفحك. البيانات محاكاة من ناسا.</p>`;
   document.body.insertAdjacentHTML("afterbegin", `<a class="skip" href="#main">إلى المحتوى</a>
     <header class="top"><div class="wrap"><a class="brand" href="${root}index.html"><img src="${root}assets/img/logo.svg" alt="">AeroMind</a>
     <button class="burger" aria-expanded="false">القائمة</button><nav class="nav" aria-label="أقسام الموقع">${links}</nav></div></header>`);
   const burger = document.querySelector(".burger"), menu = document.querySelector(".nav");
   burger.onclick = () => burger.setAttribute("aria-expanded", menu.classList.toggle("open"));
   document.body.insertAdjacentHTML("beforeend", `<footer class="foot"><div class="wrap stack"><p>AeroMind نموذج أولي تعليمي لدعم قرار الصيانة. بياناته من محاكاة NASA C-MAPSS، ولم يُختبر على طائرات أو شركات طيران، ولا يحل محل الإجراءات المعتمدة.</p>
-    <p>مشروع الطالب سيف الدين وسام السيد. <a href="${root}pages/about.html">كيف بُني المشروع وما حدوده</a></p></div></footer>`);
+    <p>مشروع الطالب سيف الدين وسام السيد.</p></div></footer>`);
 
   /* name, unit, plain explanation, engine module */
   const SENSORS = {
