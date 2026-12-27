@@ -12,7 +12,7 @@
     ["pages/academy.html", "مكتبة التدريب", "M12 3L1 9l11 6 9-4.900V17h2V9zM5 13.200V17c0 2 3.500 4 7 4s7-2 7-4v-3.800l-7 3.800z", "التعلّم والتقنية"],
     ["pages/tech.html", "كيف تعمل التقنية", "M4 4h6v6H4zM14 14h6v6h-6zM6 11h2v5h5v2H6zM11 6h7v7h-2V8h-5z"],
     ["pages/lab.html", "مختبر الذكاء", "M9 2h6v2h-1v5l6 11c.5 1-.2 2-1.300 2H5.300C4.200 22 3.500 21 4 20l6-11V4H9z"],
-    ["pages/airline.html", "البيئة والأثر", "M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z", "المشروع"],
+    ["pages/airline.html", "البيئة والأثر", "M4 20V10h4v10zM10 20V4h4v16zM16 20v-7h4v7z"],
   ];
   const file = location.pathname.split("/").pop() || "index.html", land = document.body.classList.contains("land");
   const nav = NAV.map(([h, t, d, group]) => `${group ? `<span class="ngroup">${group}</span>` : ""}<a href="${root}${h}"${h.endsWith(file) ? ' aria-current="page"' : ""}><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="${d}"/></svg>${t}</a>`).join("");
