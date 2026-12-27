@@ -95,7 +95,7 @@
 
 ## الأدوات
 
-Python وscikit-learn وSHAP للتدريب. HTML وCSS وJavaScript للموقع. IndexedDB لقاعدة البيانات. Three.js لتجربة VR. وClaude Code، وهو أداة ذكاء اصطناعي، في كتابة أجزاء كبيرة من الكود والنصوص.
+Python وscikit-learn وSHAP للتدريب. HTML وCSS وJavaScript للموقع. IndexedDB لقاعدة البيانات. Three.js لتجربة VR.
 
 ## المراجع
 
